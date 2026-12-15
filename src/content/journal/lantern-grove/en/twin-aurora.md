@@ -12,9 +12,9 @@ One **Starburst** freezes enemies. Cast another within four seconds and the two 
 
 ## Invite a friend
 
-1. One player selects **Play together**, then **Create room**.
+1. Both players should [sign in with separate Pi accounts](/en/install/#lantern-grove). One player selects **Play together**, then **Create room**.
 2. Select **Copy invitation** and send the link to your friend. They can follow it, check the room code and tap **Join**.
-3. A room code works too. Open the same game address, choose **Play together** and enter the code. If you play through Pi, [sign in with separate accounts](/en/install/#lantern-grove).
+3. A room code works too. Open the same game address, choose **Play together** and enter the code.
 
 ## Find your five gold slots
 

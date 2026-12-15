@@ -34,6 +34,7 @@ const games = defineCollection({
     icon: image,
     audio: image.optional(),
     play: url,
+    requirement: translated.optional(),
     privacy: url.optional(),
     features: z.array(z.object({ title: translated, body: translated })).min(1),
     screenshots: z.array(z.object({ src: image, alt: translated })).default([]),

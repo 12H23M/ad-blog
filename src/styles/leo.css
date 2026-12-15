@@ -321,6 +321,12 @@ h2,
   flex-wrap: wrap;
   gap: 12px;
 }
+.requirement {
+  display: block;
+  margin-top: 18px;
+  font-size: 14px;
+  color: #c5d5e5;
+}
 .hero .actions {
   margin-top: 31px;
 }

@@ -45,6 +45,7 @@ const destination = base(lang) + 'games/' + game.id + '/';
       <h1>{detail ? item.name[lang] : <a href={destination}>{item.name[lang]}</a>}</h1>
       <p>{item.pitch[lang]}</p>
       <Actions game={game} lang={lang} />
+      {item.requirement && <small class="requirement">{item.requirement[lang]}</small>}
     </div>
     {item.audio && (
       <div class="sound">

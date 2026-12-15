@@ -1,8 +1,17 @@
 {
   "order": 1,
-  "name": { "ko": "반딧불 숲", "en": "Lantern Grove" },
-  "subtitle": { "ko": "Lantern Grove", "en": "반딧불 숲" },
-  "genre": { "ko": "1~2인 협동 디펜스", "en": "Solo and two-player defense" },
+  "name": {
+    "ko": "반딧불 숲",
+    "en": "Lantern Grove"
+  },
+  "subtitle": {
+    "ko": "Lantern Grove",
+    "en": "반딧불 숲"
+  },
+  "genre": {
+    "ko": "1~2인 협동 디펜스",
+    "en": "Solo and two-player defense"
+  },
   "pitch": {
     "ko": "숲의 정령들과 마지막 반딧불을 지켜주세요.\n혼자서도, 친구와 둘이서도 즐기는 협동 디펜스.",
     "en": "Call on forest spirits to protect the last firefly.\nDefend the grove on your own or with a friend."
@@ -18,24 +27,33 @@
   "privacy": "https://lantern.baksuls.com/privacy",
   "features": [
     {
-      "title": { "ko": "혼자 시작", "en": "Play solo" },
+      "title": {
+        "ko": "혼자 시작",
+        "en": "Play solo"
+      },
       "body": {
         "ko": "같은 종류와 등급의 정령을 합쳐 한 칸에 더 강한 정령을 두세요. 물결 사이에는 축복을 하나씩 고릅니다. 익숙해지면 첫 물결 전에 ‘밤의 시련’을 켜 보세요.",
         "en": "Merge two matching spirits of the same rank, then pick a blessing between waves. For a tougher run, switch on Night trial before the first wave."
       }
     },
     {
-      "title": { "ko": "친구와 협동", "en": "Play together" },
+      "title": {
+        "ko": "친구와 협동",
+        "en": "Play together"
+      },
       "body": {
         "ko": "한 전장을 다섯 칸씩 나눠 맡아요. 한 명이 별빛 폭발을 쓰고 4초 안에 친구가 이어 쓰면 둘의 마법이 오로라 합동기로 바뀝니다.",
         "en": "Share a battlefield with five slots each. Cast Starburst within four seconds of each other to unleash a Twin aurora."
       }
     },
     {
-      "title": { "ko": "오늘의 도전", "en": "Daily run" },
+      "title": {
+        "ko": "오늘의 도전",
+        "en": "Daily run"
+      },
       "body": {
-        "ko": "같은 날에는 모두 같은 순서로 정령을 소환합니다. 개인 성장 효과 없이 배치와 합성 순서로 점수를 겨뤄 보세요. 순위에 기록을 남기려면 시작 전에 Pi로 로그인하세요.",
-        "en": "Everyone draws spirits in the same order each day. Training bonuses are off, so placement and timing count. Sign in with Pi before you start to enter the rankings."
+        "ko": "같은 날에는 모두 같은 순서로 정령을 소환합니다. 개인 성장 효과 없이 배치와 합성 순서로 점수를 겨뤄 보세요. 순위표에는 가명 코드가 표시됩니다.",
+        "en": "Everyone draws spirits in the same order each day. Training bonuses are off, so placement and timing count. The leaderboard shows an anonymous player code."
       }
     }
   ],
@@ -43,8 +61,8 @@
     {
       "src": "/leo/lantern-grove/home.webp",
       "alt": {
-        "ko": "혼자 시작과 친구와 협동을 고르는 게임 홈",
-        "en": "The game menu showing solo and co-op options"
+        "ko": "Pi Browser에서 열기 버튼이 있는 반딧불 숲 시작 화면",
+        "en": "Lantern Grove title screen with the Open in Pi Browser button"
       }
     },
     {
@@ -57,29 +75,41 @@
   ],
   "install": {
     "intro": {
-      "ko": "웹에서 바로 열려면 ‘바로 플레이’를 누르세요. 휴대폰에서 Pi 계정으로 플레이할 때는 아래 순서로 Pi Browser를 설치하세요. 게임은 그 안에서 실행됩니다.",
-      "en": "Choose Play now to open the web game. To play with your Pi account on your phone, install Pi Browser and open the game inside it."
+      "ko": "반딧불 숲은 휴대폰의 Pi Browser에서 실행됩니다. 모든 모드에 인터넷 연결과 Pi 로그인이 필요합니다. 게임 앱은 따로 설치할 필요가 없어요.",
+      "en": "Lantern Grove runs inside Pi Browser on your phone. All modes require an internet connection and a Pi account. You only need to install the browser."
     },
     "steps": [
       {
-        "title": { "ko": "휴대폰에 Pi Browser 설치하기", "en": "Install Pi Browser on your phone" },
+        "title": {
+          "ko": "휴대폰에 Pi Browser 설치하기",
+          "en": "Install Pi Browser on your phone"
+        },
         "body": {
           "ko": "기기에 맞는 스토어에서 Pi Community Company의 Pi Browser를 받으세요. 이미 설치했다면 다음 단계로 넘어가세요.",
           "en": "Get Pi Browser by Pi Community Company from your app store. Already have it? Continue to the next step."
         },
         "links": [
           {
-            "label": { "ko": "Android · Google Play", "en": "Android · Google Play" },
+            "label": {
+              "ko": "Android · Google Play",
+              "en": "Android · Google Play"
+            },
             "href": "https://play.google.com/store/apps/details?id=pi.browser"
           },
           {
-            "label": { "ko": "iPhone · App Store", "en": "iPhone · App Store" },
+            "label": {
+              "ko": "iPhone · App Store",
+              "en": "iPhone · App Store"
+            },
             "href": "https://apps.apple.com/app/pi-browser/id1560911608"
           }
         ]
       },
       {
-        "title": { "ko": "Pi Browser에서 반딧불 숲 열기", "en": "Open Lantern Grove in Pi Browser" },
+        "title": {
+          "ko": "Pi Browser에서 반딧불 숲 열기",
+          "en": "Open Lantern Grove in Pi Browser"
+        },
         "body": {
           "ko": "휴대폰에서 아래 링크를 여세요. 일반 브라우저로 열리면 주소를 복사해 Pi Browser 주소창에 붙여 넣으세요. PC에서 보고 있다면 휴대폰으로 QR 코드를 스캔해도 됩니다.",
           "en": "Follow the link below on your phone. If it opens in a regular browser, copy the address into Pi Browser. On a computer, scan the QR code with your phone."
@@ -99,8 +129,12 @@
       }
     ],
     "note": {
-      "ko": "현재 Pi 버전은 테스트넷에서 운영됩니다. 플레이에 구매는 필요하지 않습니다. 게스트로 시작했다면 기록은 해당 브라우저에만 저장되며 Pi 계정 기록과 합쳐지지 않습니다.",
-      "en": "The Pi version runs on Testnet. No purchase is required to play. Guest progress stays in that browser and is separate from your Pi account."
+      "ko": "현재 테스트넷에서 운영 중이며 플레이에 구매는 필요하지 않습니다. 일반 브라우저에서 ‘게임 열기’를 누르면 Pi Browser로 이동하는 안내가 나옵니다. PC에서는 휴대폰으로 QR 코드를 스캔하세요.",
+      "en": "The game runs on Pi Testnet. No purchase is required. In a regular browser, Open game shows how to continue in Pi Browser. On a computer, scan the QR code with your phone."
     }
+  },
+  "requirement": {
+    "ko": "플레이하려면 Pi Browser와 Pi 계정이 필요해요.",
+    "en": "Requires Pi Browser and a Pi account."
   }
 }

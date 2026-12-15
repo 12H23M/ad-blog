@@ -12,7 +12,7 @@ const { game, lang, install = true } = Astro.props;
 <div class="actions">
   <a class="button primary" href={game.data.play}>
     <Icon name="play" size={22} />
-    {lang === 'ko' ? '바로 플레이' : 'Play now'}
+    {lang === 'ko' ? '게임 열기' : 'Open game'}
   </a>
   {install && (
     <a class="button" href={base(lang) + 'install/#' + game.id}>

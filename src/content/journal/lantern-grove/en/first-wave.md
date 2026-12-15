@@ -7,7 +7,7 @@ cover: /leo/lantern-grove/board.webp
 alt: "A golden bat on the trail above the first row of spirits"
 ---
 
-Choose **Play solo** to enter Dew Grove. Trace the path from the purple portal to the lantern marked with a heart. Every enemy that slips past it costs you life. You need to have at least one heart left after wave six.
+[Sign in with Pi](/en/install/#lantern-grove), then choose **Play solo** to enter Dew Grove. Trace the path from the purple portal to the lantern marked with a heart. Every enemy that slips past it costs you life. You need to have at least one heart left after wave six.
 
 ## Start with an empty circle
 

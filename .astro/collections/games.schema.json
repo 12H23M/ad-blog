@@ -51,6 +51,9 @@
           "format": "uri",
           "pattern": "^https\\:\\/\\/"
         },
+        "requirement": {
+          "$ref": "#/definitions/games/properties/name"
+        },
         "privacy": {
           "$ref": "#/definitions/games/properties/play"
         },
