@@ -28,8 +28,10 @@ for (const lang of ['ko', 'en']) {
   assert.ok(home.includes('lang="' + lang + '"'));
   const installs = read(resolveOutput(root + 'install/'));
   for (const id of games) {
+    assert.match(id, /^[a-z][a-z0-9-]{0,39}$/, 'Use a stable analytics game ID');
     const game = JSON.parse(read('src/content/games/' + id + '.json'));
     const details = read(resolveOutput(root + 'games/' + id + '/'));
+    assert.ok(details.includes('data-game="' + id + '"') && details.includes('data-leo="open"'), id);
     assert.ok(details.includes('href="' + game.play + '"'), id + ' play URL');
     assert.ok(installs.includes('id="' + id + '"'), id + ' install section');
     for (const step of game.install.steps) {
@@ -43,6 +45,11 @@ for (const lang of ['ko', 'en']) {
 for (const file of readdirSync('dist', { recursive: true })) {
   if (!file.endsWith('.html')) continue;
   const page = read(join('dist', file));
+  assert.ok(!page.includes('GTM-5D4D6ZFH'), file + ' has duplicate tracking');
+  if (file !== '404.html') {
+    assert.equal(page.match(/src="\/leo\/blog-analytics\.js"/g)?.length, 1, file);
+    assert.ok(page.includes('data-leo-settings'), file + ' analytics preferences');
+  }
   if (!page.includes('class="mast"')) continue;
   pages++;
   const path = '/' + file.replace(/index\.html$/, '');

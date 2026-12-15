@@ -33,7 +33,7 @@ const title = ko ? '설치 안내' : 'How to install';
         id,
       } = game;
       return (
-        <section class="instructions" id={id}>
+        <section class="instructions" data-game={id} id={id}>
           <div class="intro">
             <a class="game-name" href={base(lang) + 'games/' + id + '/'}>
               <img src={icon} width="54" height="54" alt="" />
@@ -108,6 +108,7 @@ const title = ko ? '설치 안내' : 'How to install';
       clearTimeout(timer);
       try {
         await navigator.clipboard.writeText(button.dataset.url!);
+        button.dispatchEvent(new Event('leo:copied', { bubbles: true }));
         state.textContent = button.dataset.done!;
       } catch {
         state.textContent = button.dataset.fail!;

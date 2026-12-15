@@ -9,8 +9,8 @@ interface Props {
 const { game, lang, install = true } = Astro.props;
 ---
 
-<div class="actions">
-  <a class="button primary" href={game.data.play}>
+<div class="actions" data-game={game.id}>
+  <a class="button primary" data-leo="open" href={game.data.play}>
     <Icon name="play" size={22} />
     {lang === 'ko' ? '게임 열기' : 'Open game'}
   </a>

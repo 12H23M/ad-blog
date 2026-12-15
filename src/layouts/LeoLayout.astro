@@ -70,6 +70,7 @@ const privacy = ko ? '개인정보처리방침' : 'Privacy';
       crossorigin="anonymous"
     ></script>
     <slot name="head" />
+    {!noindex && <script type="module" is:inline src="/leo/blog-analytics.js"></script>}
   </head>
   <body>
     <a class="skip" href="#main">
@@ -125,6 +126,7 @@ const privacy = ko ? '개인정보처리방침' : 'Privacy';
           <a href={root + 'about/'}>{about}</a>
           <a href={root + 'contact/'}>{contact}</a>
           <a href={root + 'privacy/'}>{privacy}</a>
+          <button data-leo-settings hidden>{ko ? '통계 쿠키 설정' : 'Analytics settings'}</button>
           <a href={root + 'rss.xml'}>RSS</a>
           <a href="/archive/">{ko ? '이전 블로그' : 'Archive'}</a>
         </div>
