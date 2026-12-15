@@ -1,0 +1,23 @@
+---
+import Icon from './Icon.astro';
+import { base, type Game, type Lang } from '../../utils/leo';
+interface Props {
+  game: Game;
+  lang: Lang;
+  install?: boolean;
+}
+const { game, lang, install = true } = Astro.props;
+---
+
+<div class="actions">
+  <a class="button primary" href={game.data.play}>
+    <Icon name="play" size={22} />
+    {lang === 'ko' ? '바로 플레이' : 'Play now'}
+  </a>
+  {install && (
+    <a class="button" href={base(lang) + 'install/#' + game.id}>
+      <Icon name="download" />
+      {lang === 'ko' ? '설치 안내' : 'How to install'}
+    </a>
+  )}
+</div>

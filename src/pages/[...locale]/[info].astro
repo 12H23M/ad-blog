@@ -1,0 +1,131 @@
+---
+import LeoLayout from '../../layouts/LeoLayout.astro';
+import { base, locales, library } from '../../utils/leo';
+export function getStaticPaths() {
+  return locales().flatMap(({ params, props }) =>
+    ['about', 'contact', 'privacy'].map((info) => ({
+      params: { ...params, info },
+      props: { ...props, info },
+    })),
+  );
+}
+const { lang, info } = Astro.props;
+const ko = lang === 'ko';
+const root = base(lang);
+const { games } = await library();
+const email = 'leolee.baksuls@gmail.com';
+const title =
+  info === 'about'
+    ? ko
+      ? '스튜디오 소개'
+      : 'About LEO GAMES'
+    : info === 'contact'
+      ? ko
+        ? '문의하기'
+        : 'Contact'
+      : ko
+        ? '개인정보처리방침'
+        : 'Privacy';
+---
+
+<LeoLayout lang={lang} title={title} description={'LEO GAMES · ' + title}>
+  <div class="wrap page reading">
+    <h1>{title}</h1>
+    <div class="prose">
+      {info === 'about' &&
+        (ko ? (
+          <>
+            <p>
+              LEO GAMES는 혼자서도, 친구와 나란히 앉아서도 즐길 수 있는 게임을 만듭니다. 첫 게임은 두
+              사람이 작은 등불 하나를 함께 지키는 <a href="/games/lantern-grove/">반딧불 숲</a>입니다.
+            </p>
+            <p>
+              <a href="/games/">게임 모아보기</a>에서는 게임마다 어떤 방식으로 플레이하는지 실제 화면과
+              함께 소개합니다. <a href="/blog/">게임 이야기</a>에는 첫 판을 위한 공략과 그림, 소리,
+              규칙에 얽힌 제작 이야기를 담습니다.
+            </p>
+          </>
+        ) : (
+          <>
+            <p>
+              LEO GAMES makes games to play on your own or side by side with a friend. In our first
+              title, <a href="/en/games/lantern-grove/">Lantern Grove</a>, two players share the task of
+              keeping one little light alive.
+            </p>
+            <p>
+              Explore <a href="/en/games/">our games</a> for screenshots and ways to play. Visit{' '}
+              <a href="/en/blog/">Game stories</a> for first-run guides and a look at the art, sounds and
+              rules behind the games.
+            </p>
+          </>
+        ))}
+      {info === 'contact' && (
+        <>
+          <p>
+            {ko
+              ? '게임이나 설치에 관해 궁금한 점과 오류 제보를 이메일로 받습니다.'
+              : 'Email us with questions about games or installation, or to report a problem.'}
+          </p>
+          <p>
+            <a href={'mailto:' + email}>{email}</a>
+          </p>
+          <h2>{ko ? '오류를 알려 주실 때' : 'Reporting a problem'}</h2>
+          <p>
+            {ko
+              ? '게임 이름과 기기, 브라우저, 문제가 생기기 직전에 누른 버튼을 알려 주세요. 화면을 첨부할 때는 계정 정보와 방 코드를 가려 주세요. 비밀번호나 지갑 복구 문구는 보내지 마세요.'
+              : 'Include the game, device, browser and the last button you pressed. Hide account details and room codes in screenshots. Never send passwords or wallet recovery phrases.'}
+          </p>
+          <p>
+            <a href={root + 'install/'}>{ko ? '설치 안내 보기' : 'Read the installation guide'}</a>
+          </p>
+        </>
+      )}
+      {info === 'privacy' && (
+        <>
+          <p>{ko ? '2026년 12월 16일' : 'December 16, 2026'}</p>
+          <h2>{ko ? '블로그 이용' : 'Visiting the blog'}</h2>
+          <p>
+            {ko
+              ? 'LEO GAMES 블로그는 로그인 없이 읽을 수 있습니다. 글 검색은 현재 페이지에서 처리합니다. 사이트 제공과 보안을 위해 Cloudflare를 사용하며, 접속 IP 주소와 브라우저, 요청한 주소 등 접속 정보가 처리될 수 있습니다.'
+              : 'The LEO GAMES blog is available without signing in. Story searches run in your browser. Cloudflare provides hosting and security and may process connection details such as IP address, browser and requested URL.'}
+          </p>
+          <p>
+            {ko
+              ? 'Google AdSense가 광고 제공과 효과 측정을 위해 쿠키와 기기 정보를 사용할 수 있습니다. 쿠키는 브라우저 설정에서 관리할 수 있습니다.'
+              : 'Google AdSense may use cookies and device information to deliver and measure ads. You can manage cookies in your browser settings.'}{' '}
+            <a href="https://policies.google.com/technologies/partner-sites">
+              {ko ? 'Google의 정보 사용 안내' : 'How Google uses data'}
+            </a>
+          </p>
+          <h2>{ko ? '게임과 외부 서비스' : 'Games and other services'}</h2>
+          <p>
+            {ko
+              ? '게임의 계정과 진행 기록에는 게임별 처리방침이 적용됩니다. Pi Browser와 앱 스토어 이용 시 각 서비스의 방침을 확인해 주세요.'
+              : 'For account and progress data, see the policy for each game. Pi Browser and the app stores have their own privacy policies.'}
+          </p>
+          {games
+            .filter((game) => game.data.privacy)
+            .map((game) => (
+              <p>
+                <a href={game.data.privacy}>
+                  {game.data.name[lang]} {ko ? '개인정보처리방침' : 'privacy policy'}
+                </a>
+              </p>
+            ))}
+          <p>
+            <a href="/archive/privacy/">
+              {ko ? '이전 블로그 개인정보처리방침' : 'Archived blog privacy policy'}
+            </a>
+          </p>
+          <h2>{ko ? '문의' : 'Contact'}</h2>
+          <p>
+            {ko
+              ? '문의 이메일 주소와 내용은 답변을 위해 사용하며, 답변 완료 후 1년간 보관합니다. 개인정보 열람, 정정 또는 삭제 요청은 이메일로 보내 주세요.'
+              : 'We use your email address and message to respond to inquiries and keep correspondence for one year after resolution. Contact us by email to request access, corrections or deletion.'}{' '}
+            <a href={'mailto:' + email}>{email}</a>
+          </p>
+        </>
+      )}
+    </div>
+  </div>
+</LeoLayout>

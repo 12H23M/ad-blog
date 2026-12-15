@@ -1,0 +1,63 @@
+---
+import LeoLayout from '../../../layouts/LeoLayout.astro';
+import Hero from '../../../components/leo/Hero.astro';
+import StoryGrid from '../../../components/leo/StoryGrid.astro';
+import Actions from '../../../components/leo/Actions.astro';
+import { locales, library } from '../../../utils/leo';
+export async function getStaticPaths() {
+  const { games, entries } = await library();
+  return locales().flatMap(({ params, props: { lang } }) =>
+    games.map((game) => ({
+      params: { ...params, id: game.id },
+      props: { game, lang, stories: entries.filter((e) => e.game.id === game.id && e.lang === lang) },
+    })),
+  );
+}
+const { lang, game, stories } = Astro.props;
+const ko = lang === 'ko';
+const { data } = game;
+---
+
+<LeoLayout
+  lang={lang}
+  title={data.name[lang] + ' · ' + data.genre[lang]}
+  description={data.summary[lang]}
+  image={data.artwork}
+>
+  <Hero game={game} lang={lang} detail />
+  <section class:list={['wrap', 'overview', { 'no-shots': !data.screenshots.length }]}>
+    <div class="prose">
+      <h2>{data.genre[lang]}</h2>
+      <p>{data.summary[lang]}</p>
+      {data.features.map((feature) => (
+        <>
+          <h3>{feature.title[lang]}</h3>
+          <p>{feature.body[lang]}</p>
+        </>
+      ))}
+      {data.privacy && <a href={data.privacy}>{ko ? '게임 개인정보처리방침' : 'Game privacy policy'}</a>}
+    </div>
+    {data.screenshots.length > 0 && (
+      <div class="shots">
+        {data.screenshots.map((shot) => (
+          <a href={shot.src}>
+            <img src={shot.src} alt={shot.alt[lang]} loading="lazy" />
+          </a>
+        ))}
+      </div>
+    )}
+  </section>
+  {stories.length > 0 && (
+    <section class="wrap shelf">
+      <div class="section-heading">
+        <h2>
+          {data.name[lang]} {ko ? '이야기' : 'stories'}
+        </h2>
+      </div>
+      <StoryGrid stories={stories} />
+    </section>
+  )}
+  <div class="wrap repeat">
+    <Actions game={game} lang={lang} />
+  </div>
+</LeoLayout>

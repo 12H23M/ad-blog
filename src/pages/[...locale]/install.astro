@@ -1,0 +1,118 @@
+---
+import LeoLayout from '../../layouts/LeoLayout.astro';
+import Actions from '../../components/leo/Actions.astro';
+import Icon from '../../components/leo/Icon.astro';
+import { base, locales, library } from '../../utils/leo';
+export function getStaticPaths() {
+  return locales();
+}
+const { lang } = Astro.props;
+const { games } = await library();
+const ko = lang === 'ko';
+const title = ko ? '설치 안내' : 'How to install';
+---
+
+<LeoLayout
+  lang={lang}
+  title={title}
+  description={games[0].data.install.intro[lang]}
+  image={games[0].data.artwork}
+>
+  <div class="wrap page setup">
+    <h1>{title}</h1>
+    {games.length > 1 && (
+      <nav class="jump">
+        {games.map((g) => (
+          <a href={'#' + g.id}>{g.data.name[lang]}</a>
+        ))}
+      </nav>
+    )}
+    {games.map((game) => {
+      const {
+        data: { install, name, icon },
+        id,
+      } = game;
+      return (
+        <section class="instructions" id={id}>
+          <div class="intro">
+            <a class="game-name" href={base(lang) + 'games/' + id + '/'}>
+              <img src={icon} width="54" height="54" alt="" />
+              <h2>{name[lang]}</h2>
+              <Icon name="right" size={17} />
+            </a>
+            <p>{install.intro[lang]}</p>
+            <Actions game={game} lang={lang} install={false} />
+          </div>
+          <div>
+            <ol>
+              {install.steps.map((step) => (
+                <li>
+                  <h3>{step.title[lang]}</h3>
+                  <p>{step.body[lang]}</p>
+                  {step.links.length > 0 && (
+                    <div class="stores">
+                      {step.links.map((link) => (
+                        <a class="button small" href={link.href}>
+                          {link.label[lang]}
+                          <Icon name="out" size={16} />
+                        </a>
+                      ))}
+                    </div>
+                  )}
+                  {step.address && (
+                    <div class="address">
+                      {step.qr && (
+                        <img
+                          width="120"
+                          height="120"
+                          src={step.qr}
+                          alt={ko ? '게임 주소 QR 코드' : 'QR code for the game'}
+                        />
+                      )}
+                      <div>
+                        <a href={step.address}>
+                          {step.address.replace('https://', '').replace(/\/$/, '')}{' '}
+                          <Icon name="out" size={16} />
+                        </a>
+                        <button
+                          hidden
+                          data-url={step.address}
+                          data-done={ko ? '복사했습니다' : 'Copied'}
+                          data-fail={
+                            ko ? '위 주소를 길게 눌러 복사하세요' : 'Press and hold the link to copy'
+                          }
+                        >
+                          <Icon name="copy" size={16} />
+                          <span aria-live="polite">{ko ? '주소 복사' : 'Copy address'}</span>
+                        </button>
+                      </div>
+                    </div>
+                  )}
+                </li>
+              ))}
+            </ol>
+            {install.note && <p class="note">{install.note[lang]}</p>}
+          </div>
+        </section>
+      );
+    })}
+  </div>
+</LeoLayout>
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-url]')) {
+    const state = button.querySelector('span')!;
+    const label = state.textContent;
+    let timer: number;
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      clearTimeout(timer);
+      try {
+        await navigator.clipboard.writeText(button.dataset.url!);
+        state.textContent = button.dataset.done!;
+      } catch {
+        state.textContent = button.dataset.fail!;
+      }
+      timer = window.setTimeout(() => (state.textContent = label), 3000);
+    });
+  }
+</script>

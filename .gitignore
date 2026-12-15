@@ -18,3 +18,7 @@ logs/security/
 CLAUDE.md
 templates/
 research/
+
+# Per-machine Astro cache
+.astro/data-store.json
+.astro/settings.json

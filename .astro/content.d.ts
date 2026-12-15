@@ -162,7 +162,23 @@ declare module 'astro:content' {
 	};
 
 	type DataEntryMap = {
-		"posts": Record<string, {
+		"games": Record<string, {
+  id: string;
+  body?: string;
+  collection: "games";
+  data: InferEntrySchema<"games">;
+  rendered?: RenderedContent;
+  filePath?: string;
+}>;
+"journal": Record<string, {
+  id: string;
+  body?: string;
+  collection: "journal";
+  data: InferEntrySchema<"journal">;
+  rendered?: RenderedContent;
+  filePath?: string;
+}>;
+"posts": Record<string, {
   id: string;
   render(): Render[".md"];
   slug: string;

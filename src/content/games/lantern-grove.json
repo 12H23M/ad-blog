@@ -1,0 +1,106 @@
+{
+  "order": 1,
+  "name": { "ko": "반딧불 숲", "en": "Lantern Grove" },
+  "subtitle": { "ko": "Lantern Grove", "en": "반딧불 숲" },
+  "genre": { "ko": "1~2인 협동 디펜스", "en": "Solo and two-player defense" },
+  "pitch": {
+    "ko": "숲의 정령들과 마지막 반딧불을 지켜주세요.\n혼자서도, 친구와 둘이서도 즐기는 협동 디펜스.",
+    "en": "Call on forest spirits to protect the last firefly.\nDefend the grove on your own or with a friend."
+  },
+  "summary": {
+    "ko": "이슬 숲의 길 끝에는 작은 등불이 하나 남아 있어요. 불꽃여우가 불씨를 쏘고 눈꽃토끼가 적의 발을 묶는 동안, 길 위에 번개를 떨어뜨려 보세요. 여섯 번의 물결을 막아내면 다음 숲으로 가는 길이 열립니다.",
+    "en": "One lantern still glows at the end of the path in Dew Grove. Let Ember Fox rain sparks and Frost Bunny slow the crowd while you call down lightning. Hold back six waves to open the way to the next stage."
+  },
+  "artwork": "/leo/lantern-grove/title.webp",
+  "icon": "/leo/lantern-grove/grove-icon.webp",
+  "audio": "/leo/lantern-grove/grove-night.mp3",
+  "play": "https://lantern.baksuls.com/",
+  "privacy": "https://lantern.baksuls.com/privacy",
+  "features": [
+    {
+      "title": { "ko": "혼자 시작", "en": "Play solo" },
+      "body": {
+        "ko": "같은 종류와 등급의 정령을 합쳐 한 칸에 더 강한 정령을 두세요. 물결 사이에는 축복을 하나씩 고릅니다. 익숙해지면 첫 물결 전에 ‘밤의 시련’을 켜 보세요.",
+        "en": "Merge two matching spirits of the same rank, then pick a blessing between waves. For a tougher run, switch on Night trial before the first wave."
+      }
+    },
+    {
+      "title": { "ko": "친구와 협동", "en": "Play together" },
+      "body": {
+        "ko": "한 전장을 다섯 칸씩 나눠 맡아요. 한 명이 별빛 폭발을 쓰고 4초 안에 친구가 이어 쓰면 둘의 마법이 오로라 합동기로 바뀝니다.",
+        "en": "Share a battlefield with five slots each. Cast Starburst within four seconds of each other to unleash a Twin aurora."
+      }
+    },
+    {
+      "title": { "ko": "오늘의 도전", "en": "Daily run" },
+      "body": {
+        "ko": "같은 날에는 모두 같은 순서로 정령을 소환합니다. 개인 성장 효과 없이 배치와 합성 순서로 점수를 겨뤄 보세요. 순위에 기록을 남기려면 시작 전에 Pi로 로그인하세요.",
+        "en": "Everyone draws spirits in the same order each day. Training bonuses are off, so placement and timing count. Sign in with Pi before you start to enter the rankings."
+      }
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/leo/lantern-grove/home.webp",
+      "alt": {
+        "ko": "혼자 시작과 친구와 협동을 고르는 게임 홈",
+        "en": "The game menu showing solo and co-op options"
+      }
+    },
+    {
+      "src": "/leo/lantern-grove/first-wave.webp",
+      "alt": {
+        "ko": "이슬 숲에서 정령과 금빛 박쥐가 만나는 첫 물결",
+        "en": "The first wave of Dew Grove with a golden bat on the path"
+      }
+    }
+  ],
+  "install": {
+    "intro": {
+      "ko": "웹에서 바로 열려면 ‘바로 플레이’를 누르세요. 휴대폰에서 Pi 계정으로 플레이할 때는 아래 순서로 Pi Browser를 설치하세요. 게임은 그 안에서 실행됩니다.",
+      "en": "Choose Play now to open the web game. To play with your Pi account on your phone, install Pi Browser and open the game inside it."
+    },
+    "steps": [
+      {
+        "title": { "ko": "휴대폰에 Pi Browser 설치하기", "en": "Install Pi Browser on your phone" },
+        "body": {
+          "ko": "기기에 맞는 스토어에서 Pi Community Company의 Pi Browser를 받으세요. 이미 설치했다면 다음 단계로 넘어가세요.",
+          "en": "Get Pi Browser by Pi Community Company from your app store. Already have it? Continue to the next step."
+        },
+        "links": [
+          {
+            "label": { "ko": "Android · Google Play", "en": "Android · Google Play" },
+            "href": "https://play.google.com/store/apps/details?id=pi.browser"
+          },
+          {
+            "label": { "ko": "iPhone · App Store", "en": "iPhone · App Store" },
+            "href": "https://apps.apple.com/app/pi-browser/id1560911608"
+          }
+        ]
+      },
+      {
+        "title": { "ko": "Pi Browser에서 반딧불 숲 열기", "en": "Open Lantern Grove in Pi Browser" },
+        "body": {
+          "ko": "휴대폰에서 아래 링크를 여세요. 일반 브라우저로 열리면 주소를 복사해 Pi Browser 주소창에 붙여 넣으세요. PC에서 보고 있다면 휴대폰으로 QR 코드를 스캔해도 됩니다.",
+          "en": "Follow the link below on your phone. If it opens in a regular browser, copy the address into Pi Browser. On a computer, scan the QR code with your phone."
+        },
+        "address": "https://lanterngrove1937.pinet.com/",
+        "qr": "/leo/lantern-grove/pi-game-qr.png"
+      },
+      {
+        "title": {
+          "ko": "Pi로 로그인하고 첫 판 시작하기",
+          "en": "Sign in with Pi and start your first run"
+        },
+        "body": {
+          "ko": "게임 화면의 ‘Pi로 로그인’을 눌러 계정을 연결하세요. ‘혼자 시작’을 누른 뒤 빈 원을 눌러 정령을 소환하고 ‘첫 물결 시작’을 누르면 됩니다. 계정을 확인할 수 없다면 Pi 앱에서 Pi Browser에 다시 로그인하세요.",
+          "en": "Select Sign in with Pi in the game. Choose Play solo, tap an empty circle to summon a spirit and select Start wave 1. If the account check fails, sign in to Pi Browser again from the Pi app."
+        }
+      }
+    ],
+    "note": {
+      "ko": "현재 Pi 버전은 테스트넷에서 운영됩니다. 플레이에 구매는 필요하지 않습니다. 게스트로 시작했다면 기록은 해당 브라우저에만 저장되며 Pi 계정 기록과 합쳐지지 않습니다.",
+      "en": "The Pi version runs on Testnet. No purchase is required to play. Guest progress stays in that browser and is separate from your Pi account."
+    }
+  }
+}

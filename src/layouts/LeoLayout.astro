@@ -1,0 +1,147 @@
+---
+import { base, type Lang } from '../utils/leo';
+import Icon from '../components/leo/Icon.astro';
+import '../styles/leo.css';
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  image?: string;
+  article?: boolean;
+  translated?: boolean;
+  noindex?: boolean;
+}
+const {
+  lang,
+  title,
+  description,
+  image = '/leo/lion.webp',
+  article = false,
+  translated = true,
+  noindex = false,
+} = Astro.props;
+const ko = lang === 'ko';
+const root = base(lang);
+const path = Astro.url.pathname.slice(root.length);
+const url = (link: string) => new URL(link, Astro.site).href;
+const links = [
+  ['', ko ? '홈' : 'Home'],
+  ['games/', ko ? '게임' : 'Games'],
+  ['blog/', ko ? '블로그' : 'Blog'],
+  ['install/', ko ? '설치 안내' : 'Install'],
+];
+const about = ko ? '스튜디오 소개' : 'About';
+const contact = ko ? '문의' : 'Contact';
+const privacy = ko ? '개인정보처리방침' : 'Privacy';
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#081524" />
+    <link rel="icon" href="/leo/lion.webp" type="image/webp" />
+    <link rel="preload" as="font" href="/leo/fonts/jua.woff2" type="font/woff2" crossorigin />
+    <title>{title} | LEO GAMES</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    {!noindex && <link rel="canonical" href={url(Astro.url.pathname)} />}
+    <link rel="alternate" type="application/rss+xml" title="LEO GAMES" href={root + 'rss.xml'} />
+    {translated && (
+      <>
+        <link rel="alternate" hreflang="ko" href={url('/' + path)} />
+        <link rel="alternate" hreflang="en" href={url('/en/' + path)} />
+      </>
+    )}
+    <meta property="og:type" content={article ? 'article' : 'website'} />
+    <meta property="og:locale" content={ko ? 'ko_KR' : 'en_US'} />
+    <meta property="og:site_name" content="LEO GAMES" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url(Astro.url.pathname)} />
+    <meta property="og:image" content={url(image)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="google-adsense-account" content="ca-pub-3610279445330236" />
+    <script
+      is:inline
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3610279445330236"
+      crossorigin="anonymous"
+    ></script>
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#main">
+      {ko ? '본문으로 이동' : 'Skip to content'}
+    </a>
+    <header class="mast">
+      <div class="wrap mast-inner">
+        <a class="brand" href={root}>
+          <img alt="" src="/leo/lion.webp" width="47" height="47" />
+          LEO GAMES
+        </a>
+        <nav aria-label={ko ? '주 메뉴' : 'Main'}>
+          {links.map(([href, label]) => (
+            <a
+              href={root + href}
+              aria-current={(href ? path.startsWith(href) : !path) ? 'page' : undefined}
+            >
+              {label}
+            </a>
+          ))}
+        </nav>
+        <details class="language">
+          <summary>
+            <Icon name="globe" size={18} />
+            {ko ? '한국어' : 'English'}
+            <Icon name="down" size={15} />
+          </summary>
+          <div>
+            <a
+              lang="ko"
+              href={'/' + (translated ? path : 'blog/')}
+              aria-current={ko ? 'true' : undefined}
+            >
+              한국어
+            </a>
+            <a
+              lang="en"
+              href={'/en/' + (translated ? path : 'blog/')}
+              aria-current={!ko ? 'true' : undefined}
+            >
+              English
+            </a>
+          </div>
+        </details>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="foot">
+      <div class="wrap">
+        <div class="foot-links">
+          <a href={root + 'about/'}>{about}</a>
+          <a href={root + 'contact/'}>{contact}</a>
+          <a href={root + 'privacy/'}>{privacy}</a>
+          <a href={root + 'rss.xml'}>RSS</a>
+          <a href="/archive/">{ko ? '이전 블로그' : 'Archive'}</a>
+        </div>
+        <small>© {new Date().getFullYear()} LEO GAMES</small>
+      </div>
+    </footer>
+    <script>
+      const menu = document.querySelector<HTMLDetailsElement>('.language')!;
+      document.addEventListener('click', (e) => {
+        if (!menu.contains(e.target as Node)) menu.open = false;
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && menu.open) {
+          menu.open = false;
+          menu.querySelector('summary')?.focus();
+        }
+      });
+    </script>
+  </body>
+</html>

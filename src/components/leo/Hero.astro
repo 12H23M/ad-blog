@@ -1,0 +1,85 @@
+---
+import { base, type Game, type Lang } from '../../utils/leo';
+import Actions from './Actions.astro';
+import Icon from './Icon.astro';
+interface Props {
+  game: Game;
+  lang: Lang;
+  detail?: boolean;
+}
+const { game, lang, detail = false } = Astro.props;
+const item = game.data;
+const ko = lang === 'ko';
+const destination = base(lang) + 'games/' + game.id + '/';
+---
+
+<section class="hero">
+  <div class="scene">
+    <img src={item.artwork} alt="" fetchpriority="high" width="1254" height="1254" />
+  </div>
+  <div class="embers" aria-hidden="true">
+    {[
+      [4, 63, 3],
+      [9, 18, 2],
+      [23, 9, 3],
+      [30, 32, 2],
+      [35, 74, 3],
+      [39, 56, 4],
+      [46, 18, 3],
+      [43, 83, 2],
+      [7, 86, 2],
+      [26, 91, 4],
+      [32, 46, 3],
+      [40, 37, 2],
+    ].map(([x, y, s]) => (
+      <i style={'left:' + x + '%;top:' + y + '%;width:' + s + 'px;animation-delay:-' + x / 7 + 's'} />
+    ))}
+  </div>
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <div class="subtitle" lang={ko ? 'en' : 'ko'}>
+        <Icon name="star" size={14} />
+        {item.subtitle[lang]}
+        <Icon name="star" size={14} />
+      </div>
+      <h1>{detail ? item.name[lang] : <a href={destination}>{item.name[lang]}</a>}</h1>
+      <p>{item.pitch[lang]}</p>
+      <Actions game={game} lang={lang} />
+    </div>
+    {item.audio && (
+      <div class="sound">
+        <audio src={item.audio} preload="none" loop></audio>
+        <button
+          type="button"
+          aria-label={ko ? '게임 배경음악' : 'Game soundtrack'}
+          aria-pressed="false"
+          data-error={ko ? '음악을 재생할 수 없습니다' : 'Audio unavailable'}
+        >
+          <Icon name="mute" size={21} />
+          <Icon name="sound" size={21} />
+        </button>
+        <span role="status"></span>
+      </div>
+    )}
+  </div>
+</section>
+<script>
+  for (const group of document.querySelectorAll('.sound')) {
+    const audio = group.querySelector('audio')!;
+    const control = group.querySelector('button')!;
+    const message = group.querySelector('span')!;
+    audio.volume = 0.45;
+    audio.onplay = () => control.setAttribute('aria-pressed', 'true');
+    audio.onpause = () => control.setAttribute('aria-pressed', 'false');
+    control.addEventListener('click', async () => {
+      message.textContent = '';
+      if (!audio.paused) return audio.pause();
+      try {
+        await audio.play();
+      } catch {
+        message.textContent = control.dataset.error || '';
+      }
+    });
+    window.addEventListener('pagehide', () => audio.pause());
+  }
+</script>

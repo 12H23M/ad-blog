@@ -1,0 +1,74 @@
+---
+import LeoLayout from '../../../layouts/LeoLayout.astro';
+import StoryGrid from '../../../components/leo/StoryGrid.astro';
+import Icon from '../../../components/leo/Icon.astro';
+import { locales, library } from '../../../utils/leo';
+export function getStaticPaths() {
+  return locales();
+}
+const { lang } = Astro.props;
+const ko = lang === 'ko';
+const { games, entries } = await library();
+const stories = entries.filter((e) => e.lang === lang);
+const title = ko ? '게임 이야기' : 'Game stories';
+---
+
+<LeoLayout
+  lang={lang}
+  title={title}
+  image={games[0].data.artwork}
+  description={
+    ko
+      ? 'LEO GAMES의 게임 공략과 협동 플레이 팁, 제작 노트를 읽어보세요.'
+      : 'Read strategy guides, co-op tips and behind-the-scenes stories from LEO GAMES.'
+  }
+>
+  <section class="wrap page">
+    <div class="blog-tools">
+      <h1>{title}</h1>
+      <div class="filters" hidden>
+        {games.length > 1 && (
+          <select aria-label={ko ? '게임 선택' : 'Select game'}>
+            <option value="">{ko ? '모든 게임' : 'All games'}</option>
+            {games.map((g) => (
+              <option value={g.id}>{g.data.name[lang]}</option>
+            ))}
+          </select>
+        )}
+        <label>
+          <Icon name="search" size={19} />
+          <input
+            type="search"
+            placeholder={ko ? '글 검색' : 'Search stories'}
+            aria-label={ko ? '글 검색' : 'Search stories'}
+          />
+        </label>
+      </div>
+    </div>
+    <StoryGrid stories={stories} />
+    <p class="empty" hidden role="status">
+      {ko
+        ? '일치하는 글이 없습니다. 다른 검색어를 입력해 보세요.'
+        : 'No matching stories. Try a different search.'}
+    </p>
+  </section>
+</LeoLayout>
+<script>
+  const filters = document.querySelector<HTMLElement>('.filters')!;
+  const query = filters.querySelector('input')!;
+  const select = filters.querySelector('select');
+  const stories = Array.from(document.querySelectorAll<HTMLElement>('.story'));
+  const empty = document.querySelector<HTMLElement>('.empty')!;
+  function filter() {
+    const key = query.value.trim().toLowerCase().replaceAll(' ', '');
+    for (const item of stories) {
+      item.hidden =
+        !!(select?.value && item.dataset.game !== select.value) ||
+        !item.textContent!.toLowerCase().replaceAll(' ', '').includes(key);
+    }
+    empty.hidden = stories.some((item) => !item.hidden);
+  }
+  filters.hidden = false;
+  filters.addEventListener('input', filter);
+  window.addEventListener('pageshow', filter);
+</script>

@@ -9,7 +9,7 @@ const { currentLang = 'ko' } = Astro.props;
 
 <script>
   function initLangToggle() {
-    const toggle = document.querySelector('[data-lang-toggle]');
+    const toggle = document.querySelector<HTMLElement>('[data-lang-toggle]');
     if (!toggle || toggle.dataset.initialized) return;
     toggle.dataset.initialized = 'true';
 

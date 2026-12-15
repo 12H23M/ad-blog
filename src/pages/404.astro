@@ -1,12 +1,23 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import LeoLayout from '../layouts/LeoLayout.astro';
 ---
 
-<BaseLayout title="404 | TradeLog.dev" wide={true} noindex={true}>
-  <div class="not-found">
-    <div class="not-found-code">404</div>
-    <h1>Page Not Found</h1>
-    <p>The page you're looking for doesn't exist or has been moved.</p>
-    <a href="/">Go Home</a>
-  </div>
-</BaseLayout>
+<LeoLayout
+  lang="ko"
+  title="페이지를 찾을 수 없습니다"
+  description="LEO GAMES"
+  translated={false}
+  noindex
+>
+  <section class="wrap page reading">
+    <h1>페이지를 찾을 수 없습니다</h1>
+    <div class="prose">
+      <p>
+        이전 글은 <a href="/archive/">이전 블로그</a>에서 찾아보세요.
+      </p>
+      <p>
+        <a href="/">LEO GAMES 홈</a> · <a href="/en/">English home</a>
+      </p>
+    </div>
+  </section>
+</LeoLayout>

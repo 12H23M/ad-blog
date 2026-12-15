@@ -1,0 +1,60 @@
+---
+import LeoLayout from '../../layouts/LeoLayout.astro';
+import Hero from '../../components/leo/Hero.astro';
+import StoryGrid from '../../components/leo/StoryGrid.astro';
+import GameList from '../../components/leo/GameList.astro';
+import Icon from '../../components/leo/Icon.astro';
+import { base, locales, library } from '../../utils/leo';
+export function getStaticPaths() {
+  return locales();
+}
+const { lang } = Astro.props;
+const ko = lang === 'ko';
+const { games, entries } = await library();
+const featured = games[0];
+const stories = entries.filter((e) => e.lang === lang).slice(0, 3);
+---
+
+<LeoLayout
+  lang={lang}
+  title={ko ? '레오 게임즈 공식 블로그' : 'Official game blog'}
+  description={
+    ko
+      ? 'LEO GAMES의 게임을 만나보세요. ' +
+        featured.data.name.ko +
+        ' 플레이와 설치 방법, 첫 판 공략과 제작 이야기를 전합니다.'
+      : 'Discover ' +
+        featured.data.name.en +
+        ' and the games of LEO GAMES. Find play links, setup instructions, guides and studio stories.'
+  }
+  image={featured.data.artwork}
+>
+  <Hero game={featured} lang={lang} />
+  {games.length > 1 && (
+    <section class="wrap shelf">
+      <div class="section-heading">
+        <h2>{ko ? '게임 모아보기' : 'Games'}</h2>
+        <a class="more" href={base(lang) + 'games/'}>
+          {ko ? '전체 보기' : 'All games'}
+          <Icon name="right" size={16} />
+        </a>
+      </div>
+      <GameList games={games.slice(0, 3)} lang={lang} />
+    </section>
+  )}
+  {stories.length > 0 && (
+    <section class="wrap shelf">
+      <div class="section-heading">
+        <h2>
+          <img src="/leo/lantern-grove/ui-book.webp" width="37" height="37" alt="" />
+          {ko ? '게임 이야기' : 'Game stories'}
+        </h2>
+        <a class="more" href={base(lang) + 'blog/'}>
+          {ko ? '전체 글 보기' : 'All stories'}
+          <Icon name="right" size={16} />
+        </a>
+      </div>
+      <StoryGrid stories={stories} />
+    </section>
+  )}
+</LeoLayout>

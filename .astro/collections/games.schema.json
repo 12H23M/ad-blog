@@ -1,0 +1,180 @@
+{
+  "$ref": "#/definitions/games",
+  "definitions": {
+    "games": {
+      "type": "object",
+      "properties": {
+        "order": {
+          "type": "number"
+        },
+        "name": {
+          "type": "object",
+          "properties": {
+            "ko": {
+              "type": "string",
+              "minLength": 1
+            },
+            "en": {
+              "$ref": "#/definitions/games/properties/name/properties/ko"
+            }
+          },
+          "required": [
+            "ko",
+            "en"
+          ],
+          "additionalProperties": false
+        },
+        "subtitle": {
+          "$ref": "#/definitions/games/properties/name"
+        },
+        "genre": {
+          "$ref": "#/definitions/games/properties/name"
+        },
+        "pitch": {
+          "$ref": "#/definitions/games/properties/name"
+        },
+        "summary": {
+          "$ref": "#/definitions/games/properties/name"
+        },
+        "artwork": {
+          "type": "string",
+          "pattern": "^\\/"
+        },
+        "icon": {
+          "$ref": "#/definitions/games/properties/artwork"
+        },
+        "audio": {
+          "$ref": "#/definitions/games/properties/artwork"
+        },
+        "play": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https\\:\\/\\/"
+        },
+        "privacy": {
+          "$ref": "#/definitions/games/properties/play"
+        },
+        "features": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "$ref": "#/definitions/games/properties/name"
+              },
+              "body": {
+                "$ref": "#/definitions/games/properties/name"
+              }
+            },
+            "required": [
+              "title",
+              "body"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "screenshots": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "src": {
+                "$ref": "#/definitions/games/properties/artwork"
+              },
+              "alt": {
+                "$ref": "#/definitions/games/properties/name"
+              }
+            },
+            "required": [
+              "src",
+              "alt"
+            ],
+            "additionalProperties": false
+          },
+          "default": []
+        },
+        "install": {
+          "type": "object",
+          "properties": {
+            "intro": {
+              "$ref": "#/definitions/games/properties/name"
+            },
+            "note": {
+              "$ref": "#/definitions/games/properties/name"
+            },
+            "steps": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "$ref": "#/definitions/games/properties/name"
+                  },
+                  "body": {
+                    "$ref": "#/definitions/games/properties/name"
+                  },
+                  "links": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "label": {
+                          "$ref": "#/definitions/games/properties/name"
+                        },
+                        "href": {
+                          "$ref": "#/definitions/games/properties/play"
+                        }
+                      },
+                      "required": [
+                        "label",
+                        "href"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "default": []
+                  },
+                  "address": {
+                    "$ref": "#/definitions/games/properties/play"
+                  },
+                  "qr": {
+                    "$ref": "#/definitions/games/properties/artwork"
+                  }
+                },
+                "required": [
+                  "title",
+                  "body"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "intro",
+            "steps"
+          ],
+          "additionalProperties": false
+        },
+        "$schema": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "order",
+        "name",
+        "subtitle",
+        "genre",
+        "pitch",
+        "summary",
+        "artwork",
+        "icon",
+        "play",
+        "features",
+        "install"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

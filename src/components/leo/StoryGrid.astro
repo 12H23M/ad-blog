@@ -1,0 +1,26 @@
+---
+import { dateLabel, type Story } from '../../utils/leo';
+interface Props {
+  stories: Story[];
+}
+const { stories } = Astro.props;
+---
+
+<div class="story-grid">
+  {stories.map(({ post: { data }, game, href, lang }) => (
+    <a href={href} class="story" data-game={game.id}>
+      <div class="cover">
+        <img src={data.cover} alt={data.alt} width="640" height="360" />
+        {data.characters.map((src) => (
+          <img class="character" alt="" src={src} width="320" height="320" />
+        ))}
+      </div>
+      <div class="meta">
+        <strong>{data.category}</strong>
+        <span>{game.data.name[lang]}</span>
+      </div>
+      <h3>{data.title}</h3>
+      <time datetime={data.date.toISOString()}>{dateLabel(data.date, lang)}</time>
+    </a>
+  ))}
+</div>

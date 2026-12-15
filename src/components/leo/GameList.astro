@@ -1,0 +1,26 @@
+---
+import { base, type Game, type Lang } from '../../utils/leo';
+import Icon from './Icon.astro';
+interface Props {
+  games: Game[];
+  lang: Lang;
+}
+const { games, lang } = Astro.props;
+---
+
+<div class="library">
+  {games.map(({ data, id }) => (
+    <a class="game" href={base(lang) + 'games/' + id + '/'}>
+      <img src={data.artwork} alt="" width="460" height="300" />
+      <div>
+        <strong>{data.genre[lang]}</strong>
+        <h2>{data.name[lang]}</h2>
+        <p>{data.summary[lang]}</p>
+        <span class="more">
+          {lang === 'ko' ? '게임 자세히 보기' : 'Explore game'}
+          <Icon name="right" size={16} />
+        </span>
+      </div>
+    </a>
+  ))}
+</div>

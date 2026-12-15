@@ -1,5 +1,5 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout title="Privacy Policy | TradeLog.dev" description="TradeLog.dev 개인정보처리방침" noindex={true}>
@@ -54,7 +54,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <p>수집된 분석 데이터는 26개월간 보유 후 자동 삭제됩니다. 문의 이메일은 응대 완료 후 1년간 보관합니다.</p>
 
       <h2>7. 이용자 권리</h2>
-      <p>이용자는 언제든지 본인의 개인정보에 대해 열람, 수정, 삭제를 요청할 수 있습니다. 요청은 <a href="/contact">문의 페이지</a>를 통해 접수해주세요.</p>
+      <p>이용자는 언제든지 본인의 개인정보에 대해 열람, 수정, 삭제를 요청할 수 있습니다. 요청은 <a href="/archive/contact/">문의 페이지</a>를 통해 접수해주세요.</p>
 
       <h2>8. 문의</h2>
       <p>개인정보 관련 문의: <a href="mailto:leolee.baksuls@gmail.com">leolee.baksuls@gmail.com</a></p>
@@ -106,7 +106,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <p>Analytics data is retained for 26 months then automatically deleted. Contact emails are kept for 1 year after resolution.</p>
 
       <h2>7. Your Rights</h2>
-      <p>You may request access, correction, or deletion of your personal data at any time. Submit requests through our <a href="/contact">contact page</a>.</p>
+      <p>You may request access, correction, or deletion of your personal data at any time. Submit requests through our <a href="/archive/contact/">contact page</a>.</p>
 
       <h2>8. Contact</h2>
       <p>Privacy inquiries: <a href="mailto:leolee.baksuls@gmail.com">leolee.baksuls@gmail.com</a></p>
@@ -114,8 +114,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   </article>
 
   <script>
-    function applyLang(lang) {
-      document.querySelectorAll('[data-lang-content]').forEach(el => {
+    function applyLang(lang: string) {
+      document.querySelectorAll<HTMLElement>('[data-lang-content]').forEach(el => {
         el.style.display = el.dataset.langContent === lang ? '' : 'none';
       });
       document.querySelectorAll('[data-i18n-ko]').forEach(el => {
@@ -125,7 +125,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     }
     function init() {
       applyLang(localStorage.getItem('lang') || 'ko');
-      window.addEventListener('lang-change', (e) => applyLang(e.detail.lang));
+      window.addEventListener('lang-change', (e) => applyLang((e as CustomEvent).detail.lang));
     }
     document.addEventListener('astro:page-load', init);
     document.addEventListener('DOMContentLoaded', init);

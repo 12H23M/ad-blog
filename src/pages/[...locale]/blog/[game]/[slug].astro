@@ -1,0 +1,80 @@
+---
+import { render } from 'astro:content';
+import LeoLayout from '../../../../layouts/LeoLayout.astro';
+import StoryGrid from '../../../../components/leo/StoryGrid.astro';
+import Actions from '../../../../components/leo/Actions.astro';
+import Icon from '../../../../components/leo/Icon.astro';
+import { base, dateLabel, library } from '../../../../utils/leo';
+export async function getStaticPaths() {
+  const { entries } = await library();
+  return entries.map(({ post, game, lang, slug }) => ({
+    params: { locale: lang === 'ko' ? undefined : lang, game: game.id, slug },
+    props: {
+      lang,
+      game,
+      post,
+      translated: entries.some((s) => s.game.id === game.id && s.slug === slug && s.lang !== lang),
+      related: entries
+        .filter((s) => s.game.id === game.id && s.lang === lang && s.slug !== slug)
+        .slice(0, 3),
+    },
+  }));
+}
+const { lang, post, game, translated, related } = Astro.props;
+const ko = lang === 'ko';
+const { data } = post;
+const { Content } = await render(post);
+---
+
+<LeoLayout
+  lang={lang}
+  title={data.title}
+  description={data.description}
+  image={data.cover}
+  article
+  translated={translated}
+>
+  <article class="wrap reading">
+    <a class="back" href={base(lang) + 'blog/'}>
+      <Icon name="left" size={16} />
+      {ko ? '게임 이야기' : 'Game stories'}
+    </a>
+    <div class="meta">
+      <strong>{data.category}</strong>
+      <a href={base(lang) + 'games/' + game.id + '/'}>{game.data.name[lang]}</a>
+    </div>
+    <h1>{data.title}</h1>
+    <time datetime={data.date.toISOString()}>{dateLabel(data.date, lang)}</time>
+    <div class="cover">
+      <img src={data.cover} alt={data.alt} width="800" height="450" />
+      {data.characters.map((src) => (
+        <img class="character" alt="" src={src} width="320" height="320" />
+      ))}
+    </div>
+    <div class="prose">
+      <Content />
+    </div>
+    <div class="article-end">
+      <a href={base(lang) + 'games/' + game.id + '/'}>
+        <img src={game.data.icon} width="46" height="46" alt="" />
+        {game.data.name[lang]}
+      </a>
+      <Actions game={game} lang={lang} />
+    </div>
+  </article>
+  {related.length > 0 && (
+    <section class="wrap shelf">
+      <div class="section-heading">
+        <h2>{ko ? '함께 읽기' : 'Read next'}</h2>
+      </div>
+      <StoryGrid stories={related} />
+    </section>
+  )}
+</LeoLayout>
+<script>
+  const players = document.querySelectorAll<HTMLAudioElement>('article audio');
+  for (const audio of players)
+    audio.addEventListener('play', () => {
+      for (const other of players) if (other !== audio) other.pause();
+    });
+</script>

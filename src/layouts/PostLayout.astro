@@ -60,8 +60,9 @@ const translationPost = translationOf
 const translationLabel = lang === 'ko' ? 'English version available' : '한국어 버전 보기';
 
 // Series navigation
-let seriesPrev = null;
-let seriesNext = null;
+type AdjacentPost = { slug: string; title: string } | null;
+let seriesPrev: AdjacentPost = null;
+let seriesNext: AdjacentPost = null;
 if (series && seriesOrder !== undefined) {
   const seriesPosts = publishedPosts
     .filter(p => p.data.series === series && p.data.lang === lang)
@@ -98,8 +99,8 @@ const hreflangLang = lang === 'ko' ? 'en' : 'ko';
     <!-- Google Tag Manager -->
     <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
     new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    j=d.createElement(s) as HTMLScriptElement,dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode?.insertBefore(j,f);
     })(window,document,'script','dataLayer','GTM-5D4D6ZFH');</script>
 
     <meta charset="UTF-8">
@@ -301,7 +302,7 @@ const hreflangLang = lang === 'ko' ? 'en' : 'ko';
             } catch { btn.textContent = 'Failed'; }
           });
 
-          pre.parentNode.insertBefore(wrapper, pre);
+          pre.parentNode?.insertBefore(wrapper, pre);
           wrapper.appendChild(btn);
           wrapper.appendChild(pre);
         });

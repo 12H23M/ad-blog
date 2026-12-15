@@ -1,5 +1,5 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout title="Contact | TradeLog.dev" description="TradeLog.dev 문의하기">
@@ -57,8 +57,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   </article>
 
   <script>
-    function applyLang(lang) {
-      document.querySelectorAll('[data-lang-content]').forEach(el => {
+    function applyLang(lang: string) {
+      document.querySelectorAll<HTMLElement>('[data-lang-content]').forEach(el => {
         el.style.display = el.dataset.langContent === lang ? '' : 'none';
       });
       document.querySelectorAll('[data-i18n-ko]').forEach(el => {
@@ -68,7 +68,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     }
     function init() {
       applyLang(localStorage.getItem('lang') || 'ko');
-      window.addEventListener('lang-change', (e) => applyLang(e.detail.lang));
+      window.addEventListener('lang-change', (e) => applyLang((e as CustomEvent).detail.lang));
     }
     document.addEventListener('astro:page-load', init);
     document.addEventListener('DOMContentLoaded', init);
