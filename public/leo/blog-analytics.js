@@ -2,19 +2,21 @@ import {startAnalytics} from './analytics.js';
 const page = location.pathname.replace(/^\/en\//,'/');
 const surface=document.body.hasAttribute('data-leo-archive')?'archive':'blog';
 const gameId=surface==='archive'?undefined:page.match(/^\/(?:games|blog)\/([a-z0-9-]+)\//)?.[1];
-const stats=startAnalytics({surface,gameId,host:'baksuls.com'});
-if(stats.active){
-  stats.mount(document.body,{floating:true});
-  for(const button of document.querySelectorAll('[data-leo-settings]')){
-    button.hidden=false;
-    button.addEventListener('click',()=>stats.mount(document.body,{settings:true,floating:true}));
-  }
+function onPageView(track){
   // Count arrival on the guide. A navigation can discard an outbound click
   // still queued in a GA batch. Only accept hashes matching rendered games.
   if(page==='/install/'){
     const sections=[...document.querySelectorAll('.instructions[data-game]')];
     const selected=sections.find(el=>'#'+el.id===location.hash) || (sections.length===1?sections[0]:null);
-    stats.track('install_guide',{game_id:selected?.dataset.game,action_target:'guide'});
+    track('install_guide',{game_id:selected?.dataset.game,action_target:'guide'});
+  }
+}
+const stats=startAnalytics({surface,gameId,onPageView,host:'baksuls.com'});
+if(stats.active){
+  stats.mount(document.body,{floating:true});
+  for(const button of document.querySelectorAll('[data-leo-settings]')){
+    button.hidden=false;
+    button.addEventListener('click',()=>stats.mount(document.body,{settings:true,floating:true}));
   }
   document.addEventListener('click',event=>{
     const link=event.target.closest('a');
