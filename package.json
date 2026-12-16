@@ -7,7 +7,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "test": "npm run build && node scripts/check-blog.mjs"
+    "test": "npm run build && node scripts/check-blog.mjs && node scripts/check-policy.mjs"
   },
   "repository": {
     "type": "git",
