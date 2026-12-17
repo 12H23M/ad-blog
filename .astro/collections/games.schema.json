@@ -83,7 +83,27 @@
             "type": "object",
             "properties": {
               "src": {
-                "$ref": "#/definitions/games/properties/artwork"
+                "anyOf": [
+                  {
+                    "$ref": "#/definitions/games/properties/artwork"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "ko": {
+                        "$ref": "#/definitions/games/properties/artwork"
+                      },
+                      "en": {
+                        "$ref": "#/definitions/games/properties/artwork"
+                      }
+                    },
+                    "required": [
+                      "ko",
+                      "en"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
               },
               "alt": {
                 "$ref": "#/definitions/games/properties/name"
@@ -96,6 +116,38 @@
             "additionalProperties": false
           },
           "default": []
+        },
+        "clip": {
+          "type": "object",
+          "properties": {
+            "src": {
+              "$ref": "#/definitions/games/properties/name"
+            },
+            "poster": {
+              "$ref": "#/definitions/games/properties/name"
+            },
+            "captions": {
+              "$ref": "#/definitions/games/properties/name"
+            },
+            "title": {
+              "$ref": "#/definitions/games/properties/name"
+            },
+            "description": {
+              "$ref": "#/definitions/games/properties/name"
+            },
+            "credit": {
+              "$ref": "#/definitions/games/properties/name"
+            }
+          },
+          "required": [
+            "src",
+            "poster",
+            "captions",
+            "title",
+            "description",
+            "credit"
+          ],
+          "additionalProperties": false
         },
         "install": {
           "type": "object",

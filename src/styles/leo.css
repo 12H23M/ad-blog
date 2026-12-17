@@ -1325,3 +1325,28 @@ time {
 .page.reading {
   padding-bottom: 90px;
 }
+
+/* Portrait captures stay readable in both journal editions. */
+.prose .run-photos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 3vw, 24px);
+  max-width: 614px;
+  margin: 26px auto;
+}
+.prose .run-photos figure { margin: 0; }
+.run-photos img { width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); }
+.prose figcaption { font-size: 15px; color: var(--soft); line-height: 1.55; margin-top: 10px; }
+.prose .launch-code { margin: 26px 0; display: flex; flex-wrap: wrap; align-items: center; gap: 20px; }
+.launch-code img { border-radius: 11px; image-rendering: pixelated; }
+.prose .launch-code figcaption { margin: 0; flex: 1 1 194px; }
+.launch-code a { font-weight: 600; overflow-wrap: anywhere; }
+.prose table { border-collapse: collapse; width: 100%; font-size: 16px; line-height: 1.55; margin: 24px 0; }
+.prose th, .prose td { padding: 12px 10px; border-bottom: 1px solid var(--line); text-align: left; }
+.prose th { color: var(--gold); background: #10253a; }
+.prose th:first-child { width: 40%; }
+@media (max-width: 480px) {
+  .prose table { font-size: 15px; }
+  .prose th, .prose td { padding: 10px 6px; }
+  .prose figcaption { font-size: 14px; }
+}

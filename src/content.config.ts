@@ -37,7 +37,18 @@ const games = defineCollection({
     requirement: translated.optional(),
     privacy: url.optional(),
     features: z.array(z.object({ title: translated, body: translated })).min(1),
-    screenshots: z.array(z.object({ src: image, alt: translated })).default([]),
+    screenshots: z.array(z.object({
+      src: z.union([image, z.object({ ko: image, en: image })]),
+      alt: translated,
+    })).default([]),
+    clip: z.object({
+      src: translated,
+      poster: translated,
+      captions: translated,
+      title: translated,
+      description: translated,
+      credit: translated,
+    }).optional(),
     install: z.object({
       intro: translated,
       note: translated.optional(),
@@ -66,6 +77,7 @@ const journal = defineCollection({
     cover: image,
     alt: text,
     characters: z.array(image).default([]),
+    gameplay: z.boolean().default(false),
     draft: z.boolean().default(false),
   }),
 });

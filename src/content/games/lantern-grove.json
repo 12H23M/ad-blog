@@ -9,31 +9,41 @@
     "en": "반딧불 숲"
   },
   "genre": {
-    "ko": "1~2인 협동 디펜스",
-    "en": "Solo and two-player defense"
+    "ko": "100웨이브 디펜스 · 2인 협동 지원",
+    "en": "100-wave solo defense and two-player co-op"
   },
   "pitch": {
-    "ko": "숲의 정령들과 마지막 반딧불을 지켜주세요.\n혼자서도, 친구와 둘이서도 즐기는 협동 디펜스.",
-    "en": "Call on forest spirits to protect the last firefly.\nDefend the grove on your own or with a friend."
+    "ko": "다리 옆 두 자리에 어떤 정령이 찾아올까요?\n100웨이브를 지키고, 다음 모험에 쓸 유물을 모으세요.",
+    "en": "Pick a spot by the bridge and see who appears.\nDefend 100 waves and collect relics for your next run."
   },
   "summary": {
-    "ko": "이슬 숲의 길 끝에는 작은 등불이 하나 남아 있어요. 불꽃여우가 불씨를 쏘고 눈꽃토끼가 적의 발을 묶는 동안, 길 위에 번개를 떨어뜨려 보세요. 여섯 번의 물결을 막아내면 다음 숲으로 가는 길이 열립니다.",
-    "en": "One lantern still glows at the end of the path in Dew Grove. Let Ember Fox rain sparks and Frost Bunny slow the crowd while you call down lightning. Hold back six waves to open the way to the next stage."
+    "ko": "소환 위치는 내가 정하고, 정령은 무작위로 나와요. 적이 두 번 지나가는 다리부터 키울지, 등불 바로 앞에 마지막 방어선을 둘지 정해 보세요. 혼자 하는 모험은 한 판에 100웨이브, 보스는 다섯 번 등장합니다.",
+    "en": "You choose a spot. The grove chooses the spirit. Build around the bridge to hit enemies twice, or guard the path by the lantern. Each solo run has 100 waves and five bosses."
   },
   "artwork": "/leo/lantern-grove/title.webp",
   "icon": "/leo/lantern-grove/grove-icon.webp",
   "audio": "/leo/lantern-grove/grove-night.mp3",
-  "play": "https://lantern.baksuls.com/",
+  "play": "https://lanterngrove9178.pinet.com/",
   "privacy": "https://lantern.baksuls.com/privacy",
   "features": [
     {
       "title": {
-        "ko": "혼자 시작",
-        "en": "Play solo"
+        "ko": "한 판의 승부처",
+        "en": "The first eight coins"
       },
       "body": {
-        "ko": "같은 종류와 등급의 정령을 합쳐 한 칸에 더 강한 정령을 두세요. 물결 사이에는 축복을 하나씩 고릅니다. 익숙해지면 첫 물결 전에 ‘밤의 시련’을 켜 보세요.",
-        "en": "Merge two matching spirits of the same rank, then pick a blessing between waves. For a tougher run, switch on Night trial before the first wave."
+        "ko": "정령 한 기를 더 부르는 비용과 첫 일꾼을 추가하는 비용은 모두 8코인입니다. 당장 길을 지킬 화력과 나중에 강화할 수정 중 어디에 투자할지 골라 보세요.",
+        "en": "Eight coins buy either another summon or your first extra miner. Take the extra shot now or invest in a steady supply of crystals for upgrades."
+      }
+    },
+    {
+      "title": {
+        "ko": "다음 판에 남는 것",
+        "en": "What carries over"
+      },
+      "body": {
+        "ko": "20·60·100웨이브를 지키면 뽑기권을, 40·100웨이브에는 유물을 받아요. 같은 유물은 자동으로 쌓이고, 다음 모험부터 해당 적에게 더 큰 피해를 줍니다.",
+        "en": "Earn draw tickets on waves 20, 60 and 100, and a relic on waves 40 and 100. Duplicate relics build toward stronger hits against specific enemies in future runs."
       }
     },
     {
@@ -42,41 +52,37 @@
         "en": "Play together"
       },
       "body": {
-        "ko": "한 전장을 다섯 칸씩 나눠 맡아요. 한 명이 별빛 폭발을 쓰고 4초 안에 친구가 이어 쓰면 둘의 마법이 오로라 합동기로 바뀝니다.",
-        "en": "Share a battlefield with five slots each. Cast Starburst within four seconds of each other to unleash a Twin aurora."
-      }
-    },
-    {
-      "title": {
-        "ko": "오늘의 도전",
-        "en": "Daily run"
-      },
-      "body": {
-        "ko": "같은 날에는 모두 같은 순서로 정령을 소환합니다. 개인 성장 효과 없이 배치와 합성 순서로 점수를 겨뤄 보세요. 순위표에는 가명 코드가 표시됩니다.",
-        "en": "Everyone draws spirits in the same order each day. Training bonuses are off, so placement and timing count. The leaderboard shows an anonymous player code."
+        "ko": "로비의 협동에서 친구와 방을 열어 보세요. 두 사람이 4초 안에 별빛 폭발을 이어 쓰면 오로라 합동기가 발동합니다.",
+        "en": "Choose Co-op to share a battlefield with a friend. Cast Starburst within four seconds of one another to trigger a Twin aurora."
       }
     }
   ],
   "screenshots": [
     {
-      "src": "/leo/lantern-grove/home.webp",
+      "src": {
+        "ko": "/leo/lantern-grove/v150/lobby-ko.webp",
+        "en": "/leo/lantern-grove/v150/lobby-en.webp"
+      },
       "alt": {
-        "ko": "Pi Browser에서 열기 버튼이 있는 반딧불 숲 시작 화면",
-        "en": "Lantern Grove title screen with the Open in Pi Browser button"
+        "ko": "다음 공세와 남은 완주 횟수, 정령 뽑기권을 보여 주는 로비",
+        "en": "Lobby showing the next patrol, remaining clears and draw tickets"
       }
     },
     {
-      "src": "/leo/lantern-grove/first-wave.webp",
+      "src": {
+        "ko": "/leo/lantern-grove/v150/battle-ko.webp",
+        "en": "/leo/lantern-grove/v150/battle-en.webp"
+      },
       "alt": {
-        "ko": "이슬 숲에서 정령과 금빛 박쥐가 만나는 첫 물결",
-        "en": "The first wave of Dew Grove with a golden bat on the path"
+        "ko": "다리 위아래에 정령과 최종형을 배치한 80웨이브 보스전",
+        "en": "Wave 80 boss battle with spirits and final forms around the bridge"
       }
     }
   ],
   "install": {
     "intro": {
-      "ko": "반딧불 숲은 휴대폰의 Pi Browser에서 실행됩니다. 모든 모드에 인터넷 연결과 Pi 로그인이 필요합니다. 게임 앱은 따로 설치할 필요가 없어요.",
-      "en": "Lantern Grove runs inside Pi Browser on your phone. All modes require an internet connection and a Pi account. You only need to install the browser."
+      "ko": "Pi 계정으로 로그인하면 모험 기록과 유물을 계정에 저장합니다. 휴대폰에 Pi Browser가 있으면 별도의 게임 설치 없이 바로 열 수 있어요.",
+      "en": "Your Pi account keeps your progress and relics. Open the game in Pi Browser on your phone. There is no separate game download."
     },
     "steps": [
       {
@@ -107,15 +113,15 @@
       },
       {
         "title": {
-          "ko": "Pi Browser에서 반딧불 숲 열기",
-          "en": "Open Lantern Grove in Pi Browser"
+          "ko": "메인넷 게임 주소 열기",
+          "en": "Open the Mainnet game link"
         },
         "body": {
-          "ko": "휴대폰에서 아래 링크를 여세요. 일반 브라우저로 열리면 주소를 복사해 Pi Browser 주소창에 붙여 넣으세요. PC에서 보고 있다면 휴대폰으로 QR 코드를 스캔해도 됩니다.",
-          "en": "Follow the link below on your phone. If it opens in a regular browser, copy the address into Pi Browser. On a computer, scan the QR code with your phone."
+          "ko": "휴대폰에서는 아래 주소를 누르세요. PC로 보고 있다면 휴대폰 카메라로 QR 코드를 읽으세요. 일반 브라우저에 머무르면 주소를 복사해 Pi Browser 주소창에 붙여 넣으세요.",
+          "en": "Tap the address below on your phone, or scan the QR code from your computer screen. If you stay in a regular browser, copy the address into Pi Browser."
         },
-        "address": "https://lanterngrove1937.pinet.com/",
-        "qr": "/leo/lantern-grove/pi-game-qr.png"
+        "address": "https://lanterngrove9178.pinet.com/",
+        "qr": "/leo/lantern-grove/v150/mainnet-qr.png"
       },
       {
         "title": {
@@ -123,18 +129,44 @@
           "en": "Sign in with Pi and start your first run"
         },
         "body": {
-          "ko": "게임 화면의 ‘Pi로 로그인’을 눌러 계정을 연결하세요. ‘혼자 시작’을 누른 뒤 빈 원을 눌러 정령을 소환하고 ‘첫 물결 시작’을 누르면 됩니다. 계정을 확인할 수 없다면 Pi 앱에서 Pi Browser에 다시 로그인하세요.",
-          "en": "Select Sign in with Pi in the game. Choose Play solo, tap an empty circle to summon a spirit and select Start wave 1. If the account check fails, sign in to Pi Browser again from the Pi app."
+          "ko": "첫 화면에서 ‘Pi로 로그인’을 누르세요. 로비에서 ‘모험 시작’을 누르고 빈칸 두 곳에 정령을 부른 뒤 ‘전투 시작’을 누릅니다. 이어갈 판이 있다면 웨이브 번호가 표시된 버튼을 누르세요.",
+          "en": "Select Sign in with Pi, then Start adventure. Tap two empty spots to summon your first spirits and press Start. To return to a saved run, choose Resume with the wave number."
         }
       }
     ],
     "note": {
-      "ko": "현재 테스트넷에서 운영 중이며 플레이에 구매는 필요하지 않습니다. 일반 브라우저에서 ‘게임 열기’를 누르면 Pi Browser로 이동하는 안내가 나옵니다. PC에서는 휴대폰으로 QR 코드를 스캔하세요.",
-      "en": "The game runs on Pi Testnet. No purchase is required. In a regular browser, Open game shows how to continue in Pi Browser. On a computer, scan the QR code with your phone."
+      "ko": "플레이에 구매는 필요하지 않습니다. 상점에서 선택한 메인넷 결제는 실제 Pi를 사용하므로 승인 전에 상품과 수량을 확인하세요. 게임에서 지갑 복구 문구를 요구하지 않습니다.",
+      "en": "Playing is free. Optional Mainnet purchases use real Pi. Check the item and amount before approving a purchase. The game never asks for your wallet passphrase."
     }
   },
   "requirement": {
-    "ko": "플레이하려면 Pi Browser와 Pi 계정이 필요해요.",
-    "en": "Requires Pi Browser and a Pi account."
+    "ko": "Pi 메인넷 · Pi Browser 로그인 필요 · 무료 플레이",
+    "en": "Pi Mainnet · Pi Browser sign-in required · Free to play"
+  },
+  "clip": {
+    "src": {
+      "ko": "/leo/lantern-grove/v150/play-ko.mp4",
+      "en": "/leo/lantern-grove/v150/play-en.mp4"
+    },
+    "poster": {
+      "ko": "/leo/lantern-grove/v150/bossbolt-ko.webp",
+      "en": "/leo/lantern-grove/v150/bossbolt-en.webp"
+    },
+    "captions": {
+      "ko": "/leo/lantern-grove/v150/play-ko.vtt",
+      "en": "/leo/lantern-grove/v150/play-en.vtt"
+    },
+    "title": {
+      "ko": "첫 소환부터 80웨이브 보스전까지",
+      "en": "From the first summon to the wave 80 boss"
+    },
+    "description": {
+      "ko": "처음에는 다리 위아래의 빈칸 네 곳을 누릅니다. 9초에 79웨이브 후반으로 넘어갑니다. 같은 다리를 지키는 최종형 두 기와 80웨이브 보스를 눈여겨보세요.",
+      "en": "Watch four spirits take their places around the bridge. At nine seconds, the clip jumps to late wave 79. Watch two final forms defend the same crossing as the wave 80 boss arrives."
+    },
+    "credit": {
+      "ko": "1.5.0 촬영용 계정으로 플레이한 두 전투를 편집했습니다. 배경 음악은 게임 수록곡 〈나뭇잎 사이로〉입니다.",
+      "en": "Two excerpts from a demo account in version 1.5.0, set to “Through the Canopy” from the game soundtrack."
+    }
   }
 }

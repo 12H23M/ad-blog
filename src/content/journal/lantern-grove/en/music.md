@@ -7,6 +7,8 @@ cover: /leo/lantern-grove/lantern.jpg
 alt: "A firefly glowing inside a brass lantern between the leaves"
 ---
 
+These production notes describe the original soundtrack. The current 100-wave adventure has a boss every 20 waves. [Watch the current game in action](/en/blog/lantern-grove/forest-relics/).
+
 Can you tell when the Thorn King is coming with your eyes closed? Each of the three tracks in Lantern Grove has its own tempo. Tap along to the first few seconds of each one.
 
 ## Firefly Nocturne
@@ -27,4 +29,4 @@ On waves three and six, the march reaches 120 beats per minute. That is two beat
 
 <audio controls preload="none" aria-label="Thorn King's March" src="/leo/lantern-grove/grove-thorns.mp3"></audio>
 
-To hear the music on its own, tap the note at the top of the home screen and turn down the effects in **Sound &amp; vibration**. You can also get there from the pause menu during a battle.
+In the current game, open the lobby settings to adjust audio and vibration.

@@ -1,5 +1,6 @@
 ---
 import LeoLayout from '../../../layouts/LeoLayout.astro';
+import Gameplay from '../../../components/leo/Gameplay.astro';
 import Hero from '../../../components/leo/Hero.astro';
 import StoryGrid from '../../../components/leo/StoryGrid.astro';
 import Actions from '../../../components/leo/Actions.astro';
@@ -39,14 +40,14 @@ const { data } = game;
     </div>
     {data.screenshots.length > 0 && (
       <div class="shots">
-        {data.screenshots.map((shot) => (
-          <a href={shot.src}>
-            <img src={shot.src} alt={shot.alt[lang]} loading="lazy" />
-          </a>
-        ))}
+        {data.screenshots.map((shot) => {
+          const src = typeof shot.src === 'string' ? shot.src : shot.src[lang];
+          return <a href={src}><img src={src} alt={shot.alt[lang]} loading="lazy" /></a>;
+        })}
       </div>
     )}
   </section>
+  {data.clip && <div class="wrap reading"><Gameplay game={game} lang={lang} /></div>}
   {stories.length > 0 && (
     <section class="wrap shelf">
       <div class="section-heading">

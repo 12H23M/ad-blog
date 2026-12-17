@@ -1,0 +1,114 @@
+---
+import type { Game, Lang } from '../../utils/leo';
+interface Props {
+  game: Game;
+  lang: Lang;
+}
+const { game, lang } = Astro.props;
+const { clip, install, play } = game.data;
+const qr = install.steps.find((step) => step.address === play)?.qr;
+const ko = lang === 'ko';
+---
+{clip && (
+  <figure class="playthrough" data-game={game.id}>
+    <div class="screen">
+      <video controls playsinline preload="none" poster={clip.poster[lang]} width="500" height="1080" aria-label={clip.title[lang]}>
+        <source type="video/mp4" src={clip.src[lang]} />
+        <track kind="captions" srclang={lang} label={ko ? '한국어' : 'English'} src={clip.captions[lang]} />
+        <a href={clip.src[lang]}>{ko ? '영상 파일 열기' : 'Open video file'}</a>
+      </video>
+      <button type="button" hidden class="play-clip" aria-label={ko ? '플레이 영상 재생' : 'Play gameplay video'}>
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="29" height="29" fill="currentColor">
+          <path d="M7 4.7a1 1 0 0 1 1.52-.85l12 7.3a1 1 0 0 1 0 1.7l-12 7.3A1 1 0 0 1 7 19.3Z"/>
+        </svg>
+        <span>00:22</span>
+      </button>
+    </div>
+    <figcaption>
+      <a class="watch" href={clip.src[lang]}>{ko ? '플레이 영상' : 'Gameplay'}　·　00:22 ↗</a>
+      <h2>{clip.title[lang]}</h2>
+      <p>{clip.description[lang]}</p>
+      <small>{clip.credit[lang]}</small>
+      <a class="launch" data-leo="open" href={play}>
+        {qr && <img src={qr} width="111" height="111" alt={ko ? '메인넷 게임 QR 코드' : 'Mainnet game QR code'} />}
+        <span><strong>{ko ? 'Pi Browser에서 열기' : 'Open in Pi Browser'} ↗</strong>
+          {new URL(play).hostname}
+        </span>
+      </a>
+    </figcaption>
+  </figure>
+)}
+<script>
+  for (const player of document.querySelectorAll<HTMLElement>('.playthrough')) {
+    const video = player.querySelector('video')!;
+    const button = player.querySelector<HTMLButtonElement>('.play-clip')!;
+    const revealControls = () => {
+      button.hidden = true;
+      video.controls = true;
+    };
+    const showPoster = () => {
+      video.controls = false;
+      button.hidden = false;
+    };
+    if (video.paused) showPoster();
+    video.addEventListener('play', revealControls);
+    video.addEventListener('ended', showPoster);
+    button.addEventListener('click', () => {
+      revealControls();
+      video.play().catch(() => { video.controls = true; });
+      video.focus({ preventScroll: true });
+    });
+    video.addEventListener('click', () => {
+      if (!button.hidden) button.click();
+    });
+  }
+</script>
+<style>
+  .screen { position: relative; }
+  video:not([controls]) { cursor: pointer; }
+  .play-clip {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    display: flex; align-items: center; justify-content: center; gap: 7px;
+    min-height: 54px; padding: 6px 19px 6px 13px; border-radius: 32px; border: 2px solid #ffdf89;
+    background: #081729ed; color: #ffe0a1; font: 600 17px Fredoka, sans-serif;
+    box-shadow: 0 3px 14px #020c1abe;
+  }
+  .play-clip[hidden] { display: none; }
+  .play-clip:hover, .play-clip:focus-visible { background: #203c4e; color: #fff; }
+  .play-clip:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+  .playthrough {
+    display: grid;
+    grid-template-columns: minmax(0, 42%) 1fr;
+    align-items: center;
+    gap: clamp(20px, 4vw, 40px);
+    margin: 36px 0 40px;
+  }
+  video {
+    display: block;
+    background: #06121a;
+    width: 100%;
+    height: auto;
+    border-radius: 18px;
+    outline: 1px solid #f5bd5938;
+    box-shadow: 0 16px 48px #0005;
+  }
+  figcaption { color: var(--soft); line-height: 1.7; }
+  .watch { color: var(--gold); font: 600 15px Fredoka, var(--display); }
+  h2 { color: #fff0ce; font-size: clamp(26px, 3.3vw, 34px); line-height: 1.25; margin: 10px 0 18px; }
+  p { font-size: 17px; }
+  small { display: block; color: #aec2d8; margin-top: 12px; font-size: 14px; }
+  .launch {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 14px;
+    border-top: 1px solid var(--line); padding-top: 20px; margin-top: 22px;
+    color: var(--soft); font-size: 14px;
+  }
+  img { border-radius: 9px; image-rendering: pixelated; }
+  strong { display: block; color: var(--gold); font: 600 18px var(--display); margin-bottom: 5px; }
+  a:hover, .launch:hover strong { color: white; }
+  @media(max-width: 690px) {
+    .playthrough { grid-template-columns: 1fr; margin-top: 24px; }
+    .screen { width: min(100%, 35svh, 310px); justify-self: center; }
+    h2 { font-size: 25px; margin: 7px 0 12px; }
+    .launch { gap: 12px; }
+  }
+</style>

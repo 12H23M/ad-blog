@@ -1,6 +1,7 @@
 ---
 import { render } from 'astro:content';
 import LeoLayout from '../../../../layouts/LeoLayout.astro';
+import Gameplay from '../../../../components/leo/Gameplay.astro';
 import StoryGrid from '../../../../components/leo/StoryGrid.astro';
 import Actions from '../../../../components/leo/Actions.astro';
 import Icon from '../../../../components/leo/Icon.astro';
@@ -45,12 +46,14 @@ const { Content } = await render(post);
     </div>
     <h1>{data.title}</h1>
     <time datetime={data.date.toISOString()}>{dateLabel(data.date, lang)}</time>
-    <div class="cover">
-      <img src={data.cover} alt={data.alt} width="800" height="450" />
-      {data.characters.map((src) => (
-        <img class="character" alt="" src={src} width="320" height="320" />
-      ))}
-    </div>
+    {data.gameplay && game.data.clip ? <Gameplay game={game} lang={lang} /> : (
+      <div class="cover">
+        <img src={data.cover} alt={data.alt} width="800" height="450" />
+        {data.characters.map((src) => (
+          <img class="character" alt="" src={src} width="320" height="320" />
+        ))}
+      </div>
+    )}
     <div class="prose">
       <Content />
     </div>

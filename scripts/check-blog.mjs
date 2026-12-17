@@ -34,7 +34,27 @@ for (const lang of ['ko', 'en']) {
     assert.ok(details.includes('data-game="' + id + '"') && details.includes('data-leo="open"'), id);
     assert.ok(details.includes('href="' + game.play + '"'), id + ' play URL');
     assert.ok(installs.includes('id="' + id + '"'), id + ' install section');
+    for (const shot of game.screenshots ?? []) {
+      const image = typeof shot.src === 'string' ? shot.src : shot.src[lang];
+      assert.ok(details.includes('src="' + image + '"') && existsSync(resolveOutput(image)), image);
+    }
+    if (game.clip) {
+      for (const source of ['src', 'poster', 'captions']) {
+        const media = game.clip[source][lang];
+        assert.ok(details.includes(media) && existsSync(resolveOutput(media)), media);
+      }
+    }
+    if (id === 'lantern-grove') {
+      const address = 'https://lanterngrove9178.pinet.com/';
+      assert.equal(game.play, address);
+      assert.ok(game.install.steps.some((step) => step.address === address && step.qr));
+      const story = read(resolveOutput(root + 'blog/' + id + '/forest-relics/'));
+      assert.ok(story.includes(game.clip.src[lang]) && story.includes(game.clip.captions[lang]));
+      assert.ok(story.includes('srclang="' + lang + '"') && story.includes(address));
+      assert.ok(read(resolveOutput(root + 'rss.xml')).includes('pi-browser-mainnet/'));
+    }
     for (const step of game.install.steps) {
+      if (step.qr) assert.ok(existsSync(resolveOutput(step.qr)), step.qr);
       for (const link of [step.address, ...(step.links || []).map((l) => l.href)].filter(Boolean)) {
         assert.ok(installs.replaceAll('&amp;', '&').includes('href="' + link + '"'), link);
       }
@@ -51,6 +71,7 @@ for (const file of readdirSync('dist', { recursive: true })) {
     assert.ok(page.includes('data-leo-settings'), file + ' analytics preferences');
   }
   if (!page.includes('class="mast"')) continue;
+  assert.doesNotMatch(page, /lanterngrove1937\.pinet\.com|test-lantern\.baksuls\.com/, file);
   pages++;
   const path = '/' + file.replace(/index\.html$/, '');
   assert.equal(page.match(/<h1[ >]/g)?.length, 1, file);

@@ -44,6 +44,10 @@
           },
           "default": []
         },
+        "gameplay": {
+          "type": "boolean",
+          "default": false
+        },
         "draft": {
           "type": "boolean",
           "default": false

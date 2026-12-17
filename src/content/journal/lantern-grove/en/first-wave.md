@@ -1,28 +1,46 @@
 ---
-title: "Survive six waves in Dew Grove"
-description: "Summon your first spirits, catch the golden bat and stop the Thorn King before it rushes the lantern."
-category: "Getting started"
-date: "2026-12-16T08:03:00+09:00"
-cover: /leo/lantern-grove/board.webp
-alt: "A golden bat on the trail above the first row of spirits"
+title: "Your first 20 waves, two bridge spots and eight coins"
+description: "Scout the path, connect your first spirits and stop the first boss charge in Lantern Grove 1.5.0."
+category: "Beginner guide"
+date: "2026-12-18T01:01:00+09:00"
+cover: /leo/lantern-grove/v150/moon.webp
+characters: [/leo/lantern-grove/0.webp, /leo/lantern-grove/1.webp]
+alt: "Ember Fox and Frost Bunny at the bridge in the first forest"
 ---
 
-[Sign in with Pi](/en/install/#lantern-grove), then choose **Play solo** to enter Dew Grove. Trace the path from the purple portal to the lantern marked with a heart. Every enemy that slips past it costs you life. You need to have at least one heart left after wave six.
+[Open Lantern Grove in Pi Browser](https://lanterngrove9178.pinet.com/), select **Sign in with Pi**, then **Start adventure**. A run lasts 100 waves. For your first outing, aim to stop the wave 20 boss and take home your first draw ticket.
 
-## Start with an empty circle
+## Scout the first two spots
 
-Tap an empty circle to spend ten light on a spirit. See two matching spirits with the same number of stars? Tap them one after the other. They merge into a higher rank and free up a slot.
+Trace the road from the purple portal at the top left, across the bridge and down to the lantern at the bottom right. Hold an empty spot near the bridge to see which parts of the path it covers. Slide to another spot and lift your finger. Scouting costs nothing.
 
-Two different spirits will swap places instead. Try putting Ember Fox and Frost Bunny on opposite ends of a fine line. A gold line means both spirits are dealing 30% more damage.
+A quick tap summons a random spirit on that spot. Your first two are free. Try two neighboring spots just above the bridge. An enemy can leave their range and come back into it after the bend. Choose carefully because your spirits stay where you summon them.
 
-## Tap for lightning, hold for sparks
+## Merge matching spirits and link different clans
 
-Select **Start wave 1** and wait for a few enemies to bunch up. Tap the middle of the group for a lightning strike. Spot the golden bat pictured above? Hit it first. A single bolt takes it down and you get the bolt back.
+Look for green leaves when two base spirits match. Tap the one in the better spot and choose **Merge** from the circular menu. The two-star spirit stays there. With several matches, the game picks one of the other candidates at random to consume.
 
-Out of lightning? Keep your finger down and follow the pack. Chain six kills to trigger Fever and watch your shots jump to nearby enemies. Pick a blessing after the wave. If you liked catching a crowd with one tap, look out for Forked bolt.
+For different clans, try **Link**. Tap a partner marked with a plus sign to see their combo and its effect. If a beam already connects them, check which skill they share. Once the battle starts, enemies keep moving while you read menus.
 
-## Save a bolt for the Thorn King
+<div class="run-photos">
+<figure><a href="/leo/lantern-grove/v150/opening-en.webp"><img loading="lazy" src="/leo/lantern-grove/v150/opening-en.webp" alt="Two spirits connected above the bridge as the first wave starts" width="500" height="1080"></a><figcaption>Watch how often the first pair attacks above the bridge.</figcaption></figure>
+<figure><a href="/leo/lantern-grove/v150/battle-en.webp"><img loading="lazy" src="/leo/lantern-grove/v150/battle-en.webp" alt="Final forms and spirits on both sides of the crossing in wave 80" width="500" height="1080"></a><figcaption>Later, several attacks overlap on the same crossing.</figcaption></figure>
+</div>
 
-Watch the path on waves three and six. The Thorn King costs six hearts if it makes it past your lantern. Wait until a red circle appears as it winds up for a rush, then strike it with lightning to stop it. Use continuous fire against the rest of the crowd to keep a bolt in reserve.
+## Where should the next eight coins go?
 
-Once you have held off the final wave, [try a Twin aurora with a friend](/en/blog/lantern-grove/twin-aurora/).
+Tap **Start** and watch the armored captain on wave three. If it leaves the bridge with plenty of health, summon another spirit farther down the road. If it falls near the bridge, consider hiring a miner instead. Your first extra miner and a regular summon each cost eight coins.
+
+One miner brings in a crystal every 20 seconds. Two miners cut the wait to 15 seconds. Spend these crystals on evolution and **Upgrade** during the run. Each team upgrade costs two crystals at first, three from level 13 and four from level 25. Future summons benefit too.
+
+## Keep a Bolt for the boss
+
+When the wave 20 boss signals a charge, deselect your spirit and tap the boss directly. A well-timed Bolt interrupts the rush. Bolt damage is capped at 2% of boss health, so position enough firepower around the bridge to finish the job.
+
+The next wave starts right after the boss. You can choose your blessing later. If you need a break, save and exit through settings. Once the game confirms the clear, your first ticket is available under **Draw** in the lobby.
+
+## Pick a final form to work toward
+
+For Fallen Lucifer, prepare a **two-star Ember Fox and a two-star Storm Fairy**. Fuse them into Thunder Tiger from wave 11, then ascend to Leo, Sun King from wave 26. Save a two-star Moon Cat for the final evolution from wave 51. A fusion or evolution chosen during combat takes effect when the next wave begins.
+
+[Watch wave 80 and see the relic rewards](/en/blog/lantern-grove/forest-relics/) · [Mainnet link and QR code](/en/blog/lantern-grove/pi-browser-mainnet/)
