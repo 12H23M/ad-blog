@@ -1,32 +1,39 @@
 ---
-title: "Three tracks from moonlight to the Thorn King"
-description: "Listen to the music of Lantern Grove and hear the shift in tempo from the first summon to the final wave."
+title: "Listen to all four Lantern Grove tracks, including Lantern Waltz"
+description: "Hear the music from the lobby to the wave 20 boss. Learn when the soundtrack changes and how to set music and effects separately in Pi Browser."
 category: "Studio notes"
 date: "2026-12-16T08:01:00+09:00"
+updated: "2026-12-19T13:25:00+09:00"
 cover: /leo/lantern-grove/lantern.jpg
 alt: "A firefly glowing inside a brass lantern between the leaves"
 ---
 
-These production notes describe the original soundtrack. The current 100-wave adventure has a boss every 20 waves. [Watch the current game in action](/en/blog/lantern-grove/forest-relics/).
-
-Can you tell when the Thorn King is coming with your eyes closed? Each of the three tracks in Lantern Grove has its own tempo. Tap along to the first few seconds of each one.
+What do you hear on wave 21, just after the first boss? In the [new adventure](/en/blog/lantern-grove/update-1-13/), the soundtrack follows a 20-wave cycle. Play each track below.
 
 ## Firefly Nocturne
 
-This is the music you hear on the home screen and while preparing for wave one. At 90 beats per minute, it gives you a little breathing room to decide where your fox and bunny should go.
+The lobby theme moves at 90 beats per minute. Listen while you open the guide and choose your first evolution goal.
 
 <audio controls preload="none" aria-label="Firefly Nocturne" src="/leo/lantern-grove/grove-night.mp3"></audio>
 
+## Lantern Waltz
+
+New in 1.13.0, this piece in 6/8 plays on waves 1–11 of the solo adventure. Listen for its return as you enter each new stretch of forest.
+
+<audio controls preload="none" aria-label="Lantern Waltz" src="/leo/lantern-grove/v1130/grove-trail.mp3"></audio>
+
 ## Through the Canopy
 
-Regular waves pick up the pace to 108 beats per minute. In the game, listen for a rising note when you chain several kills. We pitch the same effect up a scale so you can hear your combo building.
+At wave 12 the tempo picks up to 108 beats per minute. This track plays for the eight waves before each boss.
 
 <audio controls preload="none" aria-label="Through the Canopy" src="/leo/lantern-grove/grove-canopy.mp3"></audio>
 
 ## Thorn King’s March
 
-On waves three and six, the march reaches 120 beats per minute. That is two beats every second. When a warning needs your attention, the music briefly dips so you can hear it.
+The march takes over at 120 beats per minute on waves 20, 40, 60, 80 and 100. Listen for a warning as the boss prepares to charge.
 
-<audio controls preload="none" aria-label="Thorn King's March" src="/leo/lantern-grove/grove-thorns.mp3"></audio>
+<audio controls preload="none" aria-label="Thorn King’s March" src="/leo/lantern-grove/grove-thorns.mp3"></audio>
 
-In the current game, open the lobby settings to adjust audio and vibration.
+## Keep the battle sounds
+
+Open the sound and vibration controls in the lobby settings. Lower the music slider and leave effects up. You can also use the settings button at the top right during battle. Each device remembers its own levels.

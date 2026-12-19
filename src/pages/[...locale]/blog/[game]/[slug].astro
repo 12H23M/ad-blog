@@ -25,6 +25,9 @@ const { lang, post, game, translated, related } = Astro.props;
 const ko = lang === 'ko';
 const { data } = post;
 const { Content } = await render(post);
+const published = data.date.toISOString();
+const modified = (data.updated || data.date).toISOString();
+const gameUrl = new URL(base(lang) + 'games/' + game.id + '/#main', Astro.site).href;
 ---
 
 <LeoLayout
@@ -34,18 +37,34 @@ const { Content } = await render(post);
   image={data.cover}
   article
   translated={translated}
+  entity={{
+    '@type': 'BlogPosting', headline: data.title, inLanguage: lang,
+    datePublished: published, dateModified: modified, articleSection: data.category,
+    mainEntityOfPage: { '@id': new URL(Astro.url.pathname, Astro.site).href + '#page' },
+    author: { '@id': new URL('/#studio', Astro.site).href },
+    about: { '@type': 'VideoGame', '@id': gameUrl, name: game.data.name[lang] },
+  }}
 >
+  <Fragment slot="head">
+    <meta property="article:published_time" content={published} />
+    <meta property="article:modified_time" content={modified} />
+    <meta property="article:section" content={data.category} />
+    <meta property="og:image:alt" content={data.alt} />
+  </Fragment>
   <article class="wrap reading">
     <a class="back" href={base(lang) + 'blog/'}>
       <Icon name="left" size={16} />
-      {ko ? '게임 이야기' : 'Game stories'}
+      {game.id === 'lantern-grove'
+        ? (ko ? '파이게임 공략과 업데이트' : 'Pi Network game guides and updates')
+        : (ko ? '게임 이야기' : 'Game stories')}
     </a>
     <div class="meta">
       <strong>{data.category}</strong>
       <a href={base(lang) + 'games/' + game.id + '/'}>{game.data.name[lang]}</a>
     </div>
     <h1>{data.title}</h1>
-    <time datetime={data.date.toISOString()}>{dateLabel(data.date, lang)}</time>
+    <time datetime={published}>{dateLabel(data.date, lang)}</time>
+    {data.updated && <time datetime={modified}> · {ko ? '수정' : 'Updated'} {dateLabel(data.updated, lang)}</time>}
     {data.gameplay && game.data.clip ? <Gameplay game={game} lang={lang} /> : (
       <div class="cover">
         <img src={data.cover} alt={data.alt} width="800" height="450" />

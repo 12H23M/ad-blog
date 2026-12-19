@@ -3,11 +3,14 @@ title: "Lantern Grove 1.5.0 brings relics to the 100-wave adventure"
 description: "See the wave 80 boss in action and learn how to earn draw tickets, level up six relics, unlock difficulties and try new final-form pairs."
 category: "Game update"
 date: "2026-12-18T01:03:00+09:00"
+updated: "2026-12-19T13:25:00+09:00"
 cover: /leo/lantern-grove/v150/frost.webp
 characters: [/leo/lantern-grove/v150/lucifer.webp, /leo/lantern-grove/v150/sera.webp]
 alt: "Fallen Lucifer and Mirror Queen Sera defending the crossing at Frost Pass"
 gameplay: true
 ---
+
+The video and simulations show version 1.5.0. For current evolution rules and boss abilities, read the [1.13.0 guide](/en/blog/lantern-grove/update-1-13/).
 
 Suppose you beat the boss on wave 40 and lose the lantern on wave 41. What do you keep? In version 1.5.0, **one draw ticket and one relic** are already yours once the game confirms those waves. Find your first Silent Star and your spirits will hit healers harder on your next run. Find another and it counts toward the next level.
 

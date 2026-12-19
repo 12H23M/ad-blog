@@ -1,8 +1,9 @@
 ---
-title: "Your first 20 waves, two bridge spots and eight coins"
-description: "Scout the path, connect your first spirits and stop the first boss charge in Lantern Grove 1.5.0."
+title: "Lantern Grove beginner guide for the first 20 waves"
+description: "Place and link your first spirits, spend eight coins wisely, stop the Thorn King and work toward Fallen Lucifer in Lantern Grove on Pi Browser."
 category: "Beginner guide"
 date: "2026-12-18T01:01:00+09:00"
+updated: "2026-12-19T13:25:00+09:00"
 cover: /leo/lantern-grove/v150/moon.webp
 characters: [/leo/lantern-grove/0.webp, /leo/lantern-grove/1.webp]
 alt: "Ember Fox and Frost Bunny at the bridge in the first forest"
@@ -21,6 +22,8 @@ A quick tap summons a random spirit on that spot. Your first two are free. Try t
 Look for green leaves when two base spirits match. Tap the one in the better spot and choose **Merge** from the circular menu. The two-star spirit stays there. With several matches, the game picks one of the other candidates at random to consume.
 
 For different clans, try **Link**. Tap a partner marked with a plus sign to see their combo and its effect. If a beam already connects them, check which skill they share. Once the battle starts, enemies keep moving while you read menus.
+
+These examples show placement in version 1.5.0.
 
 <div class="run-photos">
 <figure><a href="/leo/lantern-grove/v150/opening-en.webp"><img loading="lazy" src="/leo/lantern-grove/v150/opening-en.webp" alt="Two spirits connected above the bridge as the first wave starts" width="500" height="1080"></a><figcaption>Watch how often the first pair attacks above the bridge.</figcaption></figure>
@@ -41,6 +44,8 @@ The next wave starts right after the boss. You can choose your blessing later. I
 
 ## Pick a final form to work toward
 
-For Fallen Lucifer, prepare a **two-star Ember Fox and a two-star Storm Fairy**. Fuse them into Thunder Tiger from wave 11, then ascend to Leo, Sun King from wave 26. Save a two-star Moon Cat for the final evolution from wave 51. A fusion or evolution chosen during combat takes effect when the next wave begins.
+In a new run on 1.13.0, you can grow as soon as you have the materials. Fuse a **two-star Ember Fox and a two-star Storm Fairy** to make Thunder Tiger immediately. Spend eight crystals to ascend into Leo, Sun King, then save a two-star Moon Cat and 12 crystals to evolve into Fallen Lucifer. Queue one ascension or evolution at a time for the start of the next wave.
+
+Older saves keep their original rules. [See when to use your free pick and how to counter the five bosses](/en/blog/lantern-grove/update-1-13/).
 
 [Watch wave 80 and see the relic rewards](/en/blog/lantern-grove/forest-relics/) · [Mainnet link and QR code](/en/blog/lantern-grove/pi-browser-mainnet/)

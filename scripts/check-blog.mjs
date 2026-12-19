@@ -5,6 +5,9 @@ import { join } from 'node:path';
 // Check the actual static output produced by Astro, including cross-language links.
 const origin = 'https://baksuls.com';
 const read = (file) => readFileSync(file, 'utf8');
+const sitemap = read('dist/sitemap-0.xml');
+assert.ok(read('dist/robots.txt').includes('Sitemap: ' + origin + '/sitemap-index.xml'));
+assert.ok(read('dist/sitemap-index.xml').includes(origin + '/sitemap-0.xml'));
 function resolveOutput(path) {
   const target = join('dist', decodeURIComponent(path));
   const index = join(target, 'index.html');
@@ -51,7 +54,17 @@ for (const lang of ['ko', 'en']) {
       const story = read(resolveOutput(root + 'blog/' + id + '/forest-relics/'));
       assert.ok(story.includes(game.clip.src[lang]) && story.includes(game.clip.captions[lang]));
       assert.ok(story.includes('srclang="' + lang + '"') && story.includes(address));
-      assert.ok(read(resolveOutput(root + 'rss.xml')).includes('pi-browser-mainnet/'));
+      const feed = read(resolveOutput(root + 'rss.xml'));
+      for (const slug of ['pi-browser-mainnet', 'restore-pass', 'update-1-13']) {
+        assert.ok(feed.includes('<link>' + origin + root + 'blog/' + id + '/' + slug + '/</link>'), slug);
+      }
+      assert.ok(details.includes('class="platform">' + game.platform[lang]));
+      if (games.length === 1) {
+        for (const page of [home, read(resolveOutput(root + 'blog/'))]) {
+          assert.ok(page.includes('class="platform">' + game.platform[lang]));
+        }
+        assert.match(home, /<title>[^<]*(파이게임|Pi Network)[^<]*<\/title>/);
+      }
     }
     for (const step of game.install.steps) {
       if (step.qr) assert.ok(existsSync(resolveOutput(step.qr)), step.qr);
@@ -75,6 +88,31 @@ for (const file of readdirSync('dist', { recursive: true })) {
   pages++;
   const path = '/' + file.replace(/index\.html$/, '');
   assert.equal(page.match(/<h1[ >]/g)?.length, 1, file);
+  if (file !== '404.html') {
+    const url = origin + path;
+    assert.ok(page.includes('rel="canonical" href="' + url + '"'), file);
+    assert.doesNotMatch(page, /name="robots" content="[^"]*noindex/, file);
+    assert.ok(sitemap.includes('<loc>' + url + '</loc>'), file);
+    const graph = JSON.parse(page.match(/<script type="application\/ld\+json">(.+?)<\/script>/)?.[1])['@graph'];
+    assert.equal(graph.find(node => node['@type'] === 'WebPage')?.url, url);
+    if (path.includes('/lantern-grove/')) {
+      const local = path.replace(/^\/en\//, '/');
+      const translated = existsSync(resolveOutput(local)) && existsSync(resolveOutput('/en' + local));
+      for (const language of ['ko', 'en', 'x-default']) {
+        const href = origin + (language === 'en' ? '/en' : '') + local;
+        assert.equal(page.includes('hreflang="' + language + '" href="' + href + '"'), translated, file);
+      }
+      const entity = graph.find(node => node['@id'] === url + '#main');
+      if (local.startsWith('/games/')) {
+        assert.equal(entity['@type'], 'VideoGame');
+        assert.equal(entity.gamePlatform, 'Pi Browser');
+      } else {
+        assert.equal(entity['@type'], 'BlogPosting');
+        assert.ok(Date.parse(entity.dateModified) >= Date.parse(entity.datePublished), file);
+        assert.ok(sitemap.includes('<loc>' + url + '</loc><lastmod>' + entity.dateModified + '</lastmod>'), file);
+      }
+    }
+  }
   for (const [, link] of page.matchAll(/(?:href|src)="([^"]+)"/g)) {
     const url = new URL(link, origin + path);
     if (url.origin !== origin) continue;

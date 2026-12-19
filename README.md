@@ -18,6 +18,8 @@ Astro가 콘텐츠를 읽어 정적 페이지를 만듭니다. 이 저장소는 
 [첫 판 공략](src/content/journal/lantern-grove/ko/first-wave.md)을 참고해 `src/content/journal/게임ID/ko/글ID.md`를 작성합니다. 영어 글은 같은 ID로 `en`에 둡니다. 한 언어만 발행할 수도 있습니다. 글이 없는 언어로 전환하면 그 언어의 글 목록이 열립니다.
 
 - 머리말에는 `title`, `description`, `category`, `date`, `cover`, `alt`를 적습니다. `date`는 `2026-12-16T09:00:00+09:00` 형식입니다. 최근 글 세 편이 언어별 홈에 표시됩니다.
+- 기존 글의 내용이 바뀌면 최초 발행일은 유지하고 `updated`에 수정 시각을 같은 형식으로 적습니다. 글 본문, 검색용 구조화 데이터와 사이트맵에 함께 반영됩니다.
+- 게임 데이터의 `platform`은 한국어와 영어로 표시할 플랫폼 이름입니다. 홈과 게임 소개에서 추천할 글은 `spotlight.slug`에 양쪽 언어에 공통으로 있는 글 ID를, `spotlight.label`에 언어별 링크 문구를 넣어 지정합니다.
 - 초안은 `draft: true`를 넣으면 목록, 페이지, RSS에서 제외됩니다. 이 저장소는 공개되어 있으므로 비공개 자료는 커밋하지 마세요.
 - 글의 주소는 `/blog/게임ID/글ID/`입니다. 영문 주소 앞에는 `/en`을 붙입니다. 언어별 피드는 [한국어 RSS](https://baksuls.com/rss.xml)와 [English RSS](https://baksuls.com/en/rss.xml)입니다.
 

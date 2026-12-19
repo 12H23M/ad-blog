@@ -27,6 +27,26 @@
         "subtitle": {
           "$ref": "#/definitions/games/properties/name"
         },
+        "platform": {
+          "$ref": "#/definitions/games/properties/name"
+        },
+        "spotlight": {
+          "type": "object",
+          "properties": {
+            "label": {
+              "$ref": "#/definitions/games/properties/name"
+            },
+            "slug": {
+              "type": "string",
+              "pattern": "^[a-z0-9-]+$"
+            }
+          },
+          "required": [
+            "label",
+            "slug"
+          ],
+          "additionalProperties": false
+        },
         "genre": {
           "$ref": "#/definitions/games/properties/name"
         },

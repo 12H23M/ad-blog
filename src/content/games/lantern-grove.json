@@ -8,17 +8,28 @@
     "ko": "Lantern Grove",
     "en": "반딧불 숲"
   },
+  "platform": {
+    "ko": "파이게임",
+    "en": "Pi Network game"
+  },
+  "spotlight": {
+    "label": {
+      "ko": "1.13.0 업데이트 · 적 32종과 진화 공략",
+      "en": "Update 1.13.0 · 32 enemies and evolution tips"
+    },
+    "slug": "update-1-13"
+  },
   "genre": {
-    "ko": "100웨이브 디펜스 · 2인 협동 지원",
-    "en": "100-wave solo defense and two-player co-op"
+    "ko": "Pi Browser 타워 디펜스 · 2인 협동",
+    "en": "Tower defense and co-op on Pi Browser"
   },
   "pitch": {
-    "ko": "다리 옆 두 자리에 어떤 정령이 찾아올까요?\n100웨이브를 지키고, 다음 모험에 쓸 유물을 모으세요.",
-    "en": "Pick a spot by the bridge and see who appears.\nDefend 100 waves and collect relics for your next run."
+    "ko": "정령을 합치고 연결해 숲의 등불을 지키세요.\n100웨이브 모험과 2인 협동전이 기다려요.",
+    "en": "Link spirits to defend the forest lantern.\nTake on 100 waves solo or play co-op with a friend."
   },
   "summary": {
-    "ko": "소환 위치는 내가 정하고, 정령은 무작위로 나와요. 적이 두 번 지나가는 다리부터 키울지, 등불 바로 앞에 마지막 방어선을 둘지 정해 보세요. 혼자 하는 모험은 한 판에 100웨이브, 보스는 다섯 번 등장합니다.",
-    "en": "You choose a spot. The grove chooses the spirit. Build around the bridge to hit enemies twice, or guard the path by the lantern. Each solo run has 100 waves and five bosses."
+    "ko": "반딧불 숲(Lantern Grove)은 Pi Network의 Pi Browser에서 무료로 즐기는 타워 디펜스 게임입니다. 100웨이브 모험에서는 정령을 진화시켜 다섯 보스를 막고, 2인 협동전에서는 친구와 합동기를 써 보세요.",
+    "en": "Lantern Grove is a free Pi Network tower defense game for Pi Browser. Evolve spirits to face five bosses across 100 solo waves, or team up with a friend in two-player co-op."
   },
   "artwork": "/leo/lantern-grove/title.webp",
   "icon": "/leo/lantern-grove/grove-icon.webp",
@@ -26,6 +37,16 @@
   "play": "https://lanterngrove9178.pinet.com/",
   "privacy": "https://lantern.baksuls.com/privacy",
   "features": [
+    {
+      "title": {
+        "ko": "연결할까, 합체할까?",
+        "en": "Link or fuse?"
+      },
+      "body": {
+        "ko": "가까운 두 정령의 계열 문양이 다르면 연결해 둘 다 싸우게 할 수 있어요. 반대로 정해진 ★2 두 기를 합체하면 수호령 한 기가 남습니다. 새 모험에서는 웨이브 제한 없이 재료가 모이는 대로 성장시킬 수 있어요.",
+        "en": "Link nearby spirits with different clan symbols to keep both in play. Fuse a matching pair of two-star spirits to make one Guardian. On a new run, you can grow as soon as you have the materials."
+      }
+    },
     {
       "title": {
         "ko": "한 판의 승부처",
@@ -60,29 +81,29 @@
   "screenshots": [
     {
       "src": {
-        "ko": "/leo/lantern-grove/v150/lobby-ko.webp",
-        "en": "/leo/lantern-grove/v150/lobby-en.webp"
+        "ko": "/leo/lantern-grove/v1130/lobby-ko.png",
+        "en": "/leo/lantern-grove/v1130/lobby-en.png"
       },
       "alt": {
-        "ko": "다음 공세와 남은 완주 횟수, 정령 뽑기권을 보여 주는 로비",
-        "en": "Lobby showing the next patrol, remaining clears and draw tickets"
+        "ko": "첫 등불에 현재 위치 표시가 있고 패스 보상과 모험 시작 버튼이 보이는 로비",
+        "en": "Lobby showing the current position at First Light, Pass rewards and Start adventure"
       }
     },
     {
       "src": {
-        "ko": "/leo/lantern-grove/v150/battle-ko.webp",
-        "en": "/leo/lantern-grove/v150/battle-en.webp"
+        "ko": "/leo/lantern-grove/v1130/battle-ko.png",
+        "en": "/leo/lantern-grove/v1130/battle-en.png"
       },
       "alt": {
-        "ko": "다리 위아래에 정령과 최종형을 배치한 80웨이브 보스전",
-        "en": "Wave 80 boss battle with spirits and final forms around the bridge"
+        "ko": "20웨이브에서 다리 위아래에 배치한 정령들이 가시왕을 막는 모습",
+        "en": "Spirits above and below the bridge facing the Thorn King on wave 20"
       }
     }
   ],
   "install": {
     "intro": {
-      "ko": "Pi 계정으로 로그인하면 모험 기록과 유물을 계정에 저장합니다. 휴대폰에 Pi Browser가 있으면 별도의 게임 설치 없이 바로 열 수 있어요.",
-      "en": "Your Pi account keeps your progress and relics. Open the game in Pi Browser on your phone. There is no separate game download."
+      "ko": "파이게임 반딧불 숲을 시작하려면 휴대폰의 Pi Browser에서 아래 메인넷 주소를 열고 Pi 계정으로 로그인하세요. 게임은 따로 설치할 필요가 없습니다.",
+      "en": "To play Lantern Grove, open the Mainnet link below in Pi Browser on your phone and sign in with your Pi account. No separate game download is required."
     },
     "steps": [
       {

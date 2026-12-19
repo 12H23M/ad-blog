@@ -12,12 +12,14 @@ const title = lang === 'ko' ? '게임 모아보기' : 'Games';
 
 <LeoLayout
   lang={lang}
-  title={title}
+  title={games.length === 1 && games[0].id === 'lantern-grove'
+    ? lang === 'ko' ? '파이게임 모아보기 · 반딧불 숲 플레이와 게임 소개' : 'Pi Network games · Explore Lantern Grove'
+    : title}
   image={games[0].data.artwork}
   description={
     lang === 'ko'
-      ? 'LEO GAMES 게임별 소개와 실제 플레이 화면, 시작 방법을 확인하세요.'
-      : 'Browse games from LEO GAMES, with screenshots, guides and play links.'
+      ? games[0].data.name[lang] + '의 실제 전투 화면과 플레이 영상을 보고 게임을 시작하세요. 게임별 접속 주소와 설치 안내를 제공합니다.'
+      : 'See ' + games[0].data.name[lang] + ' in action with gameplay videos and screenshots. Find play links and setup guides from LEO GAMES.'
   }
 >
   <section class="wrap page">

@@ -1,6 +1,6 @@
 ---
-title: "Four seconds to cast a Twin aurora"
-description: "Invite a friend, find your five gold slots and time two Starbursts together."
+title: "Lantern Grove co-op guide to casting a Twin aurora"
+description: "Team up in Lantern Grove on Pi Browser. Invite a friend, find your five gold slots and cast two Starbursts within four seconds."
 category: "Co-op guide"
 date: "2026-12-16T08:02:00+09:00"
 cover: /leo/lantern-grove/land4.webp

@@ -21,9 +21,20 @@ const { data } = game;
 
 <LeoLayout
   lang={lang}
-  title={data.name[lang] + ' · ' + data.genre[lang]}
+  title={game.id === 'lantern-grove'
+    ? ko ? '반딧불 숲(Lantern Grove) · Pi Network 타워 디펜스 게임' : 'Lantern Grove · Tower defense game on Pi Network'
+    : data.name[lang] + ' · ' + data.genre[lang]}
   description={data.summary[lang]}
   image={data.artwork}
+  entity={{
+    '@type': 'VideoGame', name: data.name[lang], alternateName: data.subtitle[lang],
+    genre: data.genre[lang], inLanguage: ['ko','en'],
+    ...(game.id === 'lantern-grove' ? {
+      gamePlatform: 'Pi Browser', isAccessibleForFree: true,
+      playMode: ['https://schema.org/SinglePlayer','https://schema.org/MultiPlayer'],
+      potentialAction: { '@type': 'PlayAction', target: data.play },
+    } : {}),
+  }}
 >
   <Hero game={game} lang={lang} detail />
   <section class:list={['wrap', 'overview', { 'no-shots': !data.screenshots.length }]}>

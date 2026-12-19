@@ -17,15 +17,15 @@ const stories = entries.filter((e) => e.lang === lang).slice(0, 3);
 
 <LeoLayout
   lang={lang}
-  title={ko ? '레오 게임즈 공식 블로그' : 'Official game blog'}
+  title={featured.id === 'lantern-grove'
+    ? ko ? '파이게임 반딧불 숲 공식 블로그 · Pi Browser 공략과 업데이트' : 'Lantern Grove · Pi Network game guides and updates'
+    : ko ? '레오 게임즈 공식 블로그' : 'Official game blog'}
   description={
-    ko
-      ? 'LEO GAMES의 게임을 만나보세요. ' +
-        featured.data.name.ko +
-        ' 플레이와 설치 방법, 첫 판 공략과 제작 이야기를 전합니다.'
-      : 'Discover ' +
-        featured.data.name.en +
-        ' and the games of LEO GAMES. Find play links, setup instructions, guides and studio stories.'
+    featured.id === 'lantern-grove'
+      ? ko
+        ? 'Pi Network 게임 반딧불 숲(Lantern Grove)을 Pi Browser에서 시작하세요. 메인넷 접속 주소와 QR 코드, 정령 합성·진화 공략, 2인 협동 팁과 최신 패치 소식을 확인하세요.'
+        : 'Play Lantern Grove in Pi Browser. Find the Pi Mainnet link and QR code, spirit evolution recipes, co-op tactics and the latest updates from LEO GAMES.'
+      : featured.data.summary[lang]
   }
   image={featured.data.artwork}
 >

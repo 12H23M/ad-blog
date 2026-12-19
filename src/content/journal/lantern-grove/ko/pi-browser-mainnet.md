@@ -3,6 +3,7 @@ title: "Pi Browser로 반딧불 숲 열기와 12월 Pi 앱 소식"
 description: "반딧불 숲 메인넷 QR 코드와 Pi 로그인 방법, PiNet 링크 개선, Pi DataLab 베타와 개발자 도구 소식을 한곳에 모았습니다."
 category: "Pi 앱 소식"
 date: "2026-12-18T01:02:00+09:00"
+updated: "2026-12-19T13:25:00+09:00"
 cover: /leo/lantern-grove/title.webp
 alt: "숲속 등불을 사이에 둔 불꽃여우와 눈꽃토끼"
 ---
@@ -44,4 +45,4 @@ Pi 로그인은 계정과 저장 기록을 확인하는 데 필요합니다. 모
 
 코드 없이 앱을 기획한다면 [Pi App Studio의 기획 및 저장 기능](https://minepi.com/blog/app-studio-backend-updates/)도 참고하세요. 7월에 발표한 이 기능은 새 앱을 만들기 전에 질문으로 아이디어를 구체화하고, 다시 열었을 때 데이터를 이어 쓸 수 있게 지원합니다.
 
-게임에서 실제로 달라진 부분은 [반딧불 숲 1.5.0 플레이 영상과 유물 안내](/blog/lantern-grove/forest-relics/)에서 확인하세요.
+게임의 최신 소식은 [반딧불 숲 1.13.0 업데이트와 보스 공략](/blog/lantern-grove/update-1-13/)에서 확인할 수 있습니다. 기기를 바꿨다면 [시즌권 구매 복원 안내](/blog/lantern-grove/restore-pass/)를 읽어 보세요.

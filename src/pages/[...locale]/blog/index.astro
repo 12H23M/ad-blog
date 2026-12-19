@@ -2,7 +2,7 @@
 import LeoLayout from '../../../layouts/LeoLayout.astro';
 import StoryGrid from '../../../components/leo/StoryGrid.astro';
 import Icon from '../../../components/leo/Icon.astro';
-import { locales, library } from '../../../utils/leo';
+import { base, locales, library } from '../../../utils/leo';
 export function getStaticPaths() {
   return locales();
 }
@@ -11,21 +11,34 @@ const ko = lang === 'ko';
 const { games, entries } = await library();
 const stories = entries.filter((e) => e.lang === lang);
 const title = ko ? '게임 이야기' : 'Game stories';
+const grove = games.length === 1 && games[0].id === 'lantern-grove';
 ---
 
 <LeoLayout
   lang={lang}
-  title={title}
+  title={grove
+    ? ko ? '반딧불 숲 공략과 업데이트 · 정령 조합부터 보스전까지' : 'Lantern Grove strategy guides, bosses and patch notes'
+    : title}
   image={games[0].data.artwork}
   description={
-    ko
+    grove
+      ? ko
+        ? '파이게임 반딧불 숲의 업데이트와 초보 공략을 모았습니다. 100웨이브 보스 대처법, 정령 합체·진화 조합과 별빛 이용권 구매 복원 방법을 찾아보세요.'
+        : 'Explore Lantern Grove guides for Pi Browser, including boss counters, spirit fusion, evolution, co-op and restoring a Starlight pass.'
+      : ko
       ? 'LEO GAMES의 게임 공략과 협동 플레이 팁, 제작 노트를 읽어보세요.'
       : 'Read strategy guides, co-op tips and behind-the-scenes stories from LEO GAMES.'
   }
 >
   <section class="wrap page">
     <div class="blog-tools">
-      <h1>{title}</h1>
+      <div>
+        {grove && <a class="journal-game" href={base(lang) + 'games/' + games[0].id + '/'}>
+          <span class="platform">{games[0].data.platform?.[lang]}</span>
+          {games[0].data.name[lang]} <Icon name="right" size={16} />
+        </a>}
+        <h1>{grove ? (ko ? '공략과 업데이트' : 'Guides and updates') : title}</h1>
+      </div>
       <div class="filters" hidden>
         {games.length > 1 && (
           <select aria-label={ko ? '게임 선택' : 'Select game'}>
@@ -59,12 +72,14 @@ const title = ko ? '게임 이야기' : 'Game stories';
   const select = filters.querySelector('select');
   const stories = Array.from(document.querySelectorAll<HTMLElement>('.story'));
   const empty = document.querySelector<HTMLElement>('.empty')!;
+  const normalize = (value: string) => value.normalize('NFKC').toLowerCase().replace(/\s+/g, '');
+  const index = stories.map(item => normalize(item.textContent + ' ' + item.dataset.search));
   function filter() {
-    const key = query.value.trim().toLowerCase().replaceAll(' ', '');
-    for (const item of stories) {
+    const terms = query.value.trim().split(/\s+/).map(normalize);
+    for (const [i, item] of stories.entries()) {
       item.hidden =
         !!(select?.value && item.dataset.game !== select.value) ||
-        !item.textContent!.toLowerCase().replaceAll(' ', '').includes(key);
+        !terms.every(term => index[i].includes(term));
     }
     empty.hidden = stories.some((item) => !item.hidden);
   }

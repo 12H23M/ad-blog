@@ -37,15 +37,19 @@ const destination = base(lang) + 'games/' + game.id + '/';
   </div>
   <div class="wrap hero-inner">
     <div class="hero-copy">
-      <div class="subtitle" lang={ko ? 'en' : 'ko'}>
-        <Icon name="star" size={14} />
-        {item.subtitle[lang]}
-        <Icon name="star" size={14} />
+      <div class="subtitle">
+        {item.platform && <span class="platform">{item.platform[lang]}</span>}
+        <span lang={ko ? 'en' : 'ko'}>{item.subtitle[lang]}</span>
       </div>
       <h1>{detail ? item.name[lang] : <a href={destination}>{item.name[lang]}</a>}</h1>
       <p>{item.pitch[lang]}</p>
       <Actions game={game} lang={lang} />
       {item.requirement && <small class="requirement">{item.requirement[lang]}</small>}
+      {item.spotlight && (
+        <a class="spotlight" href={base(lang) + 'blog/' + game.id + '/' + item.spotlight.slug + '/'}>
+          {item.spotlight.label[lang]} <Icon name="right" size={15} />
+        </a>
+      )}
     </div>
     {item.audio && (
       <div class="sound">

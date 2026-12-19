@@ -14,7 +14,9 @@ const title = ko ? '설치 안내' : 'How to install';
 
 <LeoLayout
   lang={lang}
-  title={title}
+  title={games.length === 1 && games[0].id === 'lantern-grove'
+    ? ko ? 'Pi Browser 설치와 반딧불 숲 메인넷 접속 방법 · QR 코드' : 'How to play Lantern Grove in Pi Browser · Mainnet QR code'
+    : title}
   description={games[0].data.install.intro[lang]}
   image={games[0].data.artwork}
 >
@@ -92,6 +94,13 @@ const title = ko ? '설치 안내' : 'How to install';
               ))}
             </ol>
             {install.note && <p class="note">{install.note[lang]}</p>}
+            {id === 'lantern-grove' && (
+              <p class="prose">
+                <a href={base(lang) + 'blog/lantern-grove/first-wave/'}>{ko ? '첫 모험 공략' : 'First run guide'}</a>
+                {' · '}
+                <a href={base(lang) + 'blog/lantern-grove/restore-pass/'}>{ko ? '휴대폰 변경 후 이용권 복원' : 'Restore a pass on a new phone'}</a>
+              </p>
+            )}
           </div>
         </section>
       );

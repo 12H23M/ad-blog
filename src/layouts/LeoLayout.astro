@@ -8,6 +8,7 @@ interface Props {
   description: string;
   image?: string;
   article?: boolean;
+  entity?: Record<string, unknown>;
   translated?: boolean;
   noindex?: boolean;
 }
@@ -17,6 +18,7 @@ const {
   description,
   image = '/leo/lion.webp',
   article = false,
+  entity,
   translated = true,
   noindex = false,
 } = Astro.props;
@@ -24,6 +26,29 @@ const ko = lang === 'ko';
 const root = base(lang);
 const path = Astro.url.pathname.slice(root.length);
 const url = (link: string) => new URL(link, Astro.site).href;
+const canonical = url(Astro.url.pathname);
+const studio = {
+  '@type': 'Organization', '@id': url('/#studio'), name: 'LEO GAMES',
+  url: url('/'), logo: url('/leo/lion.webp'),
+};
+const website = {
+  '@type': 'WebSite', '@id': url('/#website'), url: url('/'),
+  name: 'LEO GAMES', alternateName: '레오 게임즈', publisher: {'@id': studio['@id']},
+  inLanguage: ['ko', 'en'],
+};
+const page = {
+  '@type': 'WebPage', '@id': canonical + '#page', url: canonical,
+  name: title, description, inLanguage: lang, image: url(image),
+  isPartOf: { '@id': website['@id'] },
+  ...(entity ? { mainEntity: { '@id': canonical + '#main' } } : {}),
+};
+const graph = {
+  '@context': 'https://schema.org',
+  '@graph': [studio, website, page, ...(entity ? [{
+    '@id': canonical + '#main', url: canonical, description, image: url(image),
+    publisher: { '@id': studio['@id'] }, ...entity,
+  }] : [])],
+};
 const links = [
   ['', ko ? '홈' : 'Home'],
   ['games/', ko ? '게임' : 'Games'],
@@ -46,22 +71,29 @@ const privacy = ko ? '개인정보처리방침' : 'Privacy';
     <title>{title} | LEO GAMES</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
-    {!noindex && <link rel="canonical" href={url(Astro.url.pathname)} />}
+    {!noindex && <meta name="robots" content="max-image-preview:large" />}
+    {!noindex && <link rel="canonical" href={canonical} />}
     <link rel="alternate" type="application/rss+xml" title="LEO GAMES" href={root + 'rss.xml'} />
     {translated && (
       <>
         <link rel="alternate" hreflang="ko" href={url('/' + path)} />
         <link rel="alternate" hreflang="en" href={url('/en/' + path)} />
+        <link rel="alternate" hreflang="x-default" href={url('/' + path)} />
       </>
     )}
     <meta property="og:type" content={article ? 'article' : 'website'} />
     <meta property="og:locale" content={ko ? 'ko_KR' : 'en_US'} />
+    {translated && <meta property="og:locale:alternate" content={ko ? 'en_US' : 'ko_KR'} />}
     <meta property="og:site_name" content="LEO GAMES" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={url(Astro.url.pathname)} />
     <meta property="og:image" content={url(image)} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={url(image)} />
+    {!noindex && <script is:inline type="application/ld+json" set:html={JSON.stringify(graph).replace(/</g, '\\u003c')} />}
     <meta name="google-adsense-account" content="ca-pub-3610279445330236" />
     <script
       is:inline

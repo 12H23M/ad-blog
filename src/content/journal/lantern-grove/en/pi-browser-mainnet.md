@@ -3,6 +3,7 @@ title: "Open Lantern Grove in Pi Browser and catch up on December’s Pi app new
 description: "Scan the Mainnet QR code, sign in and find your saved run. Plus the latest Pi Network notes on PiNet links, the DataLab beta and app development."
 category: "Pi app news"
 date: "2026-12-18T01:02:00+09:00"
+updated: "2026-12-19T13:25:00+09:00"
 cover: /leo/lantern-grove/title.webp
 alt: "Ember Fox and Frost Bunny beside a lantern in the forest"
 ---
@@ -44,4 +45,4 @@ Pi’s [December 4 Developer Web Console announcement](https://minepi.com/blog/d
 
 For creators working without code, the [Pi App Studio planning and storage update](https://minepi.com/blog/app-studio-backend-updates/) is useful background. Announced in July, it added questions to refine a new app idea before generation, along with storage that lets new apps retain data between visits.
 
-For changes inside the game, [watch the Lantern Grove 1.5.0 video and read the relic guide](/en/blog/lantern-grove/forest-relics/).
+For the latest changes, read the [Lantern Grove 1.13.0 boss guide](/en/blog/lantern-grove/update-1-13/). Switched phones? [Restore your Starlight pass](/en/blog/lantern-grove/restore-pass/).

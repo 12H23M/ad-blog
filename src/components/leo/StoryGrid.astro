@@ -8,7 +8,9 @@ const { stories } = Astro.props;
 
 <div class="story-grid">
   {stories.map(({ post: { data }, game, href, lang }) => (
-    <a href={href} class="story" data-game={game.id}>
+    <a href={href} class="story" data-game={game.id}
+      data-search={[game.data.name.ko, game.data.name.en, game.data.platform?.ko,
+        game.data.platform?.en, game.data.genre[lang], data.description].join(' ')}>
       <div class="cover">
         <img src={data.cover} alt={data.alt} width="640" height="360" />
         {data.characters.map((src) => (
