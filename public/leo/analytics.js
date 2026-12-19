@@ -1,38 +1,15 @@
-// LEO GAMES web analytics v2. Copy this ES module unchanged into a game's
-// public assets. No accounts, SDK payloads, arbitrary strings or URLs in events.
+// Blog and archive only. Games have a separate property and their own module.
 export const measurementId = 'G-163ZBPWB2N';
 const choiceName = 'leo_analytics_v1';
 const disabled = 'ga-disable-' + measurementId;
-const events = new Set([
-  'game_click', 'install_guide', 'install_click', 'game_open', 'pi_open',
-  'login_start', 'login', 'login_failed', 'level_start', 'level_end',
-  'coop_create', 'coop_join', 'shop_open', 'payment_start', 'payment_success',
-  'payment_cancel', 'payment_failed', 'payment_recovered', 'payment_pending'
-]);
-const enums = {
-  game_mode: ['solo', 'night', 'daily', 'duo'],
-  party_role: ['host', 'guest'],
-  run_result: ['won', 'lost', 'quit', 'disconnected', 'exit'],
-  payment_env: ['mainnet', 'testnet'],
-  action_target: ['game', 'guide', 'android', 'ios', 'store', 'pinet', 'copy', 'pi_browser'],
-  method: ['Pi']
-};
+const events = new Set(['game_click','install_guide','install_click']);
+const actions = new Set(['game','guide','android','ios','store','pinet','copy']);
 const slug = value => typeof value === 'string' && /^[a-z][a-z0-9_-]{0,39}$/.test(value);
 export function eventFields(name, fields = {}) {
   if (!events.has(name)) return;
   const result = {};
-  for (const [key, options] of Object.entries(enums)) {
-    if (options.includes(fields[key])) result[key] = fields[key];
-  }
-  for (const key of ['game_id', 'product_code']) {
-    if (slug(fields[key])) result[key] = fields[key];
-  }
-  for (const key of ['stage_number', 'play_seconds', 'wave_number', 'score']) {
-    const n = fields[key];
-    if (Number.isSafeInteger(n) && n >= 0 && n <= 1e9) result[key] = n;
-  }
-  if (name === 'level_end') result.success = result.run_result === 'won';
-  if (name.startsWith('level_') && result.stage_number) result.level_name = 'stage_' + result.stage_number;
+  if (actions.has(fields.action_target)) result.action_target = fields.action_target;
+  if (slug(fields.game_id)) result.game_id = fields.game_id;
   return result;
 }
 
@@ -75,17 +52,14 @@ export function analyticsChoice(mode, choice) {
 
 const noAds = {ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied'};
 const idle = {track:()=>{}, mount:()=>{}, allowed:()=>false, active:false};
-export function startAnalytics({surface, gameId, host, onPageView, path=surface==='game'?'/':location.pathname}){
-  // Fail closed for previews, offline files, foreign hosts and development builds.
-  if (location.protocol !== 'https:' || location.hostname !== host ||
-      !/^(?:[a-z0-9-]+\.)*baksuls\.com$/.test(host) ||
-      !['game','blog','archive'].includes(surface) || (surface==='game' && !slug(gameId))) return idle;
+export function startAnalytics({surface, gameId, host, onPageView}){
+  if (location.origin !== 'https://baksuls.com' || host !== 'baksuls.com' ||
+      !['blog','archive'].includes(surface)) return idle;
   if(window.__leoAnalytics) return window.__leoAnalytics;
 
   const base = {leo_surface:surface, send_to:measurementId};
   if(slug(gameId)) base.game_id=gameId;
-  // Pi Browser may display the game in a third-party frame. Keep that
-  // frame's cookies partitioned by the top site when the browser supports it.
+  // Keep embedded visits partitioned where supported.
   const frame=window.self!==window.top;
   const flags=frame?'SameSite=None; Secure; Partitioned':'SameSite=Lax; Secure';
   let pref='pending', loaded=false;
@@ -107,7 +81,7 @@ export function startAnalytics({surface, gameId, host, onPageView, path=surface=
     }
     loaded=true;
     const clean = new URL(location.origin);
-    clean.pathname=path;
+    clean.pathname=location.pathname;
     // Only keep simple campaign labels. Never pass a raw query or a fragment.
     const params=new URLSearchParams(location.search);
     for(const key of ['utm_source','utm_medium','utm_campaign']){
@@ -124,7 +98,6 @@ export function startAnalytics({surface, gameId, host, onPageView, path=surface=
       page_location:clean.href,page_referrer:ref,page_title:document.title
     });
     tag('event','page_view',base);
-    if(surface==='game')track('game_open');
     try{onPageView?.(track)}catch{}
     const script=document.createElement('script');
     script.async=true;
@@ -202,7 +175,6 @@ export function startAnalytics({surface, gameId, host, onPageView, path=surface=
   try{window.cookieStore?.addEventListener?.('change',event=>{
     if([...event.changed,...event.deleted].some(cookie=>cookie.name===choiceName))sync();
   })}catch{}
-  // Inline slots stay in the game's current dialog and out of battle.
   function mount(parent,{settings=false,floating=false}={}){
     if(!parent)return;
     for(const node of slots.keys())if(!node.isConnected)slots.delete(node);
@@ -219,7 +191,7 @@ export function startAnalytics({surface, gameId, host, onPageView, path=surface=
       ?(ko?'브라우저의 개인정보 보호 신호(GPC)에 따라 이용 통계를 껐습니다.':'Analytics is off because your browser sends Global Privacy Control.')
       :auto?(ko?'Google Analytics 쿠키 사용 중':'Google Analytics cookies are on.')
       :(ko?'게임과 블로그 이용 통계를 위해 Google Analytics 쿠키를 허용할까요?':'Allow Google Analytics cookies for game and blog usage statistics?');
-    const privacy=surface==='game'?'/privacy.html'+(ko?'':'#en'):ko?'/privacy/':'/en/privacy/';
+    const privacy=ko?'/privacy/':'/en/privacy/';
     const hide=(auto&&!settings)|| (floating&&settings);
     shadow.innerHTML=`<style>
       :host{display:block;max-width:100%;font:14px/1.45 system-ui,sans-serif;color:#eef4ff;letter-spacing:normal}

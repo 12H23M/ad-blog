@@ -97,3 +97,21 @@ console.log(
     legacy.length +
     ' archived posts.',
 );
+
+// Exercise the module shipped by Astro independently of the game bundle.
+const analyticsSource = read('dist/leo/analytics.js');
+const stats = await import('data:text/javascript;base64,' + Buffer.from(analyticsSource).toString('base64'));
+assert.deepEqual([...new Set(analyticsSource.match(/G-[A-Z0-9]{10}\b/g))], ['G-163ZBPWB2N']);
+for (const name of ['game_open', 'login', 'level_start', 'payment_success']) {
+  assert.equal(stats.eventFields(name), undefined);
+}
+for (const name of ['game_click', 'install_guide', 'install_click']) {
+  assert.deepEqual(stats.eventFields(name, {game_id: 'lantern-grove', action_target: 'game', score: 5, product_code: 'item'}),
+    {game_id: 'lantern-grove', action_target: 'game'});
+}
+for (const host of ['baksuls.com', 'lantern.baksuls.com', 'test-lantern.baksuls.com']) {
+  globalThis.location = new URL('https://' + host);
+  assert.equal(stats.startAnalytics({host, surface: 'game', gameId: 'lantern-grove'}).active, false);
+  if (host !== 'baksuls.com') assert.equal(stats.startAnalytics({host, surface: 'blog'}).active, false);
+}
+delete globalThis.location;
